@@ -29,19 +29,32 @@ add_action( 'init', function () {
 
 /**
  * Logo aus dem Theme, damit es beim Domainwechsel nicht bricht.
- * [mittendrin_logo variante="violett" hoehe="56"]
+ * [mittendrin_logo variante="violett" hoehe="56" link="ja"]
+ * Mit link="ja" wird das Logo zur Startseite verlinkt (Kopfbereich).
  */
 add_shortcode( 'mittendrin_logo', function ( $atts ) {
-    $a = shortcode_atts( array( 'variante' => 'violett', 'hoehe' => '56' ), $atts );
+    $a = shortcode_atts( array( 'variante' => 'violett', 'hoehe' => '56', 'link' => 'nein' ), $atts );
     $datei = 'gelb' === $a['variante'] ? 'logo-gelb.png' : 'logo-violett.png';
     $pfad = get_stylesheet_directory() . '/assets/img/' . $datei;
     if ( ! file_exists( $pfad ) ) {
         return '';
     }
     $url = get_stylesheet_directory_uri() . '/assets/img/' . $datei;
-    return sprintf(
-        '<img class="md-logo-bild" src="%s" alt="Mittendrin Weimar" style="height:%dpx;width:auto" />',
+    $name = get_bloginfo( 'name' );
+    $img = sprintf(
+        '<img class="md-logo-bild" src="%s" alt="%s" style="height:%dpx;width:auto" />',
         esc_url( $url ),
+        esc_attr( $name ? $name : 'Mittendrin Weimar' ),
         (int) $a['hoehe']
     );
+
+    if ( 'ja' === $a['link'] ) {
+        return sprintf(
+            '<a class="md-logo-link" href="%s" rel="home">%s</a>',
+            esc_url( home_url( '/' ) ),
+            $img
+        );
+    }
+
+    return $img;
 } );

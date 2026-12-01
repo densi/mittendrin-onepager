@@ -213,6 +213,9 @@ hr.wp-block-separator {
 
 .md-header-inner {
 	min-height: var(--md-header);
+	max-width: none !important;
+	width: 100%;
+	margin: 0 !important;
 	align-items: center;
 	gap: 2rem;
 }
@@ -227,6 +230,24 @@ hr.wp-block-separator {
 .md-header .wp-block-site-logo img {
 	width: auto;
 	height: 2.75rem;
+}
+
+.md-header .md-logo-link,
+.md-footer .md-logo-link {
+	display: inline-flex;
+	text-decoration: none;
+	align-items: center;
+	line-height: 0;
+	color: inherit;
+	transition: opacity 0.18s ease;
+}
+
+.md-header .md-logo-link:hover,
+.md-header .md-logo-link:focus-visible,
+.md-footer .md-logo-link:hover,
+.md-footer .md-logo-link:focus-visible {
+	text-decoration: none;
+	opacity: 0.78;
 }
 
 .md-header .wp-block-buttons {
@@ -988,6 +1009,12 @@ hr.wp-block-separator {
 .md-footer a:hover {
 	color: var(--md-lemon);
 	text-decoration-color: var(--md-lemon);
+}
+
+.md-footer > * {
+	max-width: none !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
 }
 
 .md-footer .wp-block-columns {

@@ -29,11 +29,12 @@ add_action( 'init', function () {
 
 /**
  * Logo aus dem Theme, damit es beim Domainwechsel nicht bricht.
- * [mittendrin_logo variante="violett" hoehe="56" link="ja"]
- * Mit link="ja" wird das Logo zur Startseite verlinkt (Kopfbereich).
+ * [mittendrin_logo variante="violett" hoehe="56" link="nein"]
+ * Standard ist link="ja": Das Logo verlinkt auf die Startseite. Mit link="nein"
+ * bleibt es ein reines Bild (z. B. im Fuß).
  */
 add_shortcode( 'mittendrin_logo', function ( $atts ) {
-    $a = shortcode_atts( array( 'variante' => 'violett', 'hoehe' => '56', 'link' => 'nein' ), $atts );
+    $a = shortcode_atts( array( 'variante' => 'violett', 'hoehe' => '56', 'link' => 'ja' ), $atts );
     $datei = 'gelb' === $a['variante'] ? 'logo-gelb.png' : 'logo-violett.png';
     $pfad = get_stylesheet_directory() . '/assets/img/' . $datei;
     if ( ! file_exists( $pfad ) ) {

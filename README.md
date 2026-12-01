@@ -22,6 +22,12 @@ Die Seite ist als Plakat gebaut: randlose Farbfelder (Papier, Papier tief, Tinte
 
 Wichtig: Die Gestaltung liegt in `assets/css/mittendrin.css`, nicht in Inline-Styles der Blöcke. Wenn im Editor eine Sektion eingefügt wird, bringt sie kein eigenes Padding mit, sondern erbt es aus dem Theme. Änderungen an Abständen deshalb immer dort machen.
 
+## Kopf und Fuß
+
+`parts/header.html` und `parts/footer.html` sind die Vorlagen für Kopf und Fuß. Sobald sie im Site-Editor bearbeitet werden, legt WordPress eine Kopie in der Datenbank an und ignoriert die Dateien im Theme. Änderungen am Theme kommen dann nicht mehr an.
+
+Zu erkennen ist das daran, dass eine Änderung an der Datei auf der Seite nicht erscheint. Zurück zur Datei geht es im Site-Editor unter **Design → Vorlagen → Header** (bzw. Footer) über das Menü neben dem Namen und **Zurücksetzen**. Danach gilt wieder die Datei im Theme.
+
 ## Zeichen
 
 `assets/img/zeichen-gelb.png` und `zeichen-orange.png` sind freigestellte Fassungen der Bildmarke. Die Dateien in der Mediathek müssen dieselben sein; ältere Uploads enthalten am rechten Rand ein Stück des „M" aus dem Schriftzug.

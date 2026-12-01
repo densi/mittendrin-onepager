@@ -30,7 +30,9 @@ Zu erkennen ist das daran, dass eine Änderung an der Datei auf der Seite nicht 
 
 ## Zeichen
 
-`assets/img/zeichen-gelb.png` und `zeichen-orange.png` sind freigestellte Fassungen der Bildmarke. Die Dateien in der Mediathek müssen dieselben sein; ältere Uploads enthalten am rechten Rand ein Stück des „M" aus dem Schriftzug.
+`assets/img/` enthält die Bildmarke aus dem Marken-PDF („Logo und Aufbau"): `logo-violett.png` und `logo-gelb.png` als Lockup mit dem Abstand der Vorlage, `zeichen-gelb.png` und `zeichen-orange.png` als freigestellte Marke (1200 px breit).
+
+Die Dateien in der Mediathek müssen dieselben sein. Die alten Uploads sind 356 px breit, enger beschnitten und enthalten rechts ein Stück des „M" aus dem Schriftzug; im Hero werden sie dadurch hochskaliert.
 
 ## Update
 

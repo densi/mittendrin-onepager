@@ -586,7 +586,7 @@ hr.wp-block-separator {
 	border-top: 1px solid var(--md-rule);
 }
 
-.md-news-row:last-child {
+.wp-block-post-template > li:last-child > .md-news-row {
 	border-bottom: 1px solid var(--md-rule);
 }
 
@@ -1243,7 +1243,7 @@ textarea:focus,
 	padding-bottom: clamp(1.5rem, 2.6vw, 2rem);
 }
 
-.md-post-row:last-child {
+.wp-block-post-template > li:last-child > .md-post-row {
 	border-bottom: 1px solid var(--md-rule);
 }
 
@@ -1408,6 +1408,10 @@ textarea:focus,
 
 	.md-band-text {
 		max-width: 100%;
+	}
+
+	.md-single-cols {
+		flex-direction: column-reverse;
 	}
 
 	.md-news-row,

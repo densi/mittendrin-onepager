@@ -1410,6 +1410,10 @@ textarea:focus,
 		max-width: 100%;
 	}
 
+	.md-single-cols {
+		flex-direction: column-reverse;
+	}
+
 	.md-news-row,
 	.md-list-row {
 		grid-template-columns: minmax(0, 1fr);

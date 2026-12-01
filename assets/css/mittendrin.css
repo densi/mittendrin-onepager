@@ -822,6 +822,47 @@ hr.wp-block-separator {
 	color: var(--md-paper-soft);
 }
 
+/* Die vier Träume tragen die Zeichen der alten Website (assets/img/icons).
+   Die Spalte setzt die Klasse md-dream-<name>, das Zeichen kommt aus der CSS-Maske
+   und wird über background-color eingefärbt, nicht als Bild eingefügt. */
+.md-dreams .md-dream-stadt h3::before,
+.md-dreams .md-dream-schoenheit h3::before,
+.md-dreams .md-dream-gemeinschaft h3::before,
+.md-dreams .md-dream-schritt h3::before {
+	content: "";
+	display: block;
+	width: 2.25rem;
+	height: 2.25rem;
+	margin-bottom: 0.85rem;
+	background-color: var(--md-orange);
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: left center;
+	mask-position: left center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+}
+
+.md-dreams .md-dream-stadt h3::before {
+	-webkit-mask-image: url("../img/icons/stadt.svg");
+	mask-image: url("../img/icons/stadt.svg");
+}
+
+.md-dreams .md-dream-schoenheit h3::before {
+	-webkit-mask-image: url("../img/icons/schoenheit.svg");
+	mask-image: url("../img/icons/schoenheit.svg");
+}
+
+.md-dreams .md-dream-gemeinschaft h3::before {
+	-webkit-mask-image: url("../img/icons/gemeinschaft.svg");
+	mask-image: url("../img/icons/gemeinschaft.svg");
+}
+
+.md-dreams .md-dream-schritt h3::before {
+	-webkit-mask-image: url("../img/icons/schritt.svg");
+	mask-image: url("../img/icons/schritt.svg");
+}
+
 
 /* -------------------------------------------------------------------------
    11b. Terminliste (Gottesdienste)
@@ -1146,6 +1187,168 @@ textarea:focus,
 }
 
 /* -------------------------------------------------------------------------
+   14b. Newsletter
+   ---------------------------------------------------------------------- */
+
+.md-newsletter {
+	padding-top: clamp(2.25rem, 4vw, 3.5rem) !important;
+	padding-bottom: clamp(2.25rem, 4vw, 3.5rem) !important;
+}
+
+.md-newsletter-cols.wp-block-columns {
+	display: grid;
+	grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+	align-items: center;
+	gap: 0;
+}
+
+.md-newsletter-cols > .wp-block-column {
+	flex-basis: auto !important;
+	min-width: 0;
+}
+
+.md-newsletter-cols > .wp-block-column + .wp-block-column {
+	padding-left: clamp(1.5rem, 3.5vw, 3.5rem);
+	border-left: 1px solid var(--md-rule);
+}
+
+.md-newsletter h2 {
+	max-width: 12ch;
+}
+
+.md-newsletter .md-lead {
+	color: rgba(42, 27, 68, 0.82);
+}
+
+.md-newsletter a {
+	text-decoration-color: currentColor;
+}
+
+.md-newsletter-form {
+	display: grid;
+	gap: 0.9rem;
+	max-width: 42rem;
+}
+
+.md-newsletter-label {
+	display: block;
+	margin-bottom: 0.45rem;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	line-height: 1.4;
+	text-transform: uppercase;
+	color: rgba(42, 27, 68, 0.72);
+}
+
+.md-newsletter-row {
+	display: flex;
+	gap: 0.65rem;
+	align-items: stretch;
+}
+
+.md-newsletter-input {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.md-newsletter-submit {
+	flex: 0 0 auto;
+	font-family: inherit;
+	font-size: 1rem;
+	font-weight: 700;
+	min-height: 3.25rem;
+	padding: 0.8rem 1.5rem;
+	background: var(--md-ink);
+	color: var(--md-paper);
+	border: 2px solid var(--md-ink);
+	border-radius: 0;
+	cursor: pointer;
+	transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.md-newsletter-submit:hover {
+	background: var(--md-paper);
+	color: var(--md-ink);
+}
+
+.md-newsletter-submit[disabled] {
+	opacity: 0.6;
+	cursor: progress;
+}
+
+.md-newsletter-consent {
+	display: flex;
+	gap: 0.65rem;
+	align-items: flex-start;
+	max-width: 52ch;
+	font-size: 0.9375rem;
+	line-height: 1.5;
+}
+
+.md-newsletter-consent label,
+.md-newsletter-consent input[type="checkbox"] {
+	cursor: pointer;
+}
+
+.md-newsletter-consent input[type="checkbox"] {
+	flex: 0 0 auto;
+	width: 1.15rem;
+	height: 1.15rem;
+	margin: 0.15rem 0 0;
+	accent-color: var(--md-ink);
+}
+
+.md-newsletter-form .md-form-hint {
+	margin: 0;
+	max-width: 52ch;
+	color: rgba(42, 27, 68, 0.72);
+}
+
+.md-newsletter-note {
+	margin: 0;
+	max-width: 62ch;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	color: rgba(42, 27, 68, 0.72);
+}
+
+.md-newsletter-note a {
+	color: inherit;
+	text-decoration-color: rgba(42, 27, 68, 0.5);
+}
+
+.md-newsletter-status {
+	margin: 0;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.md-newsletter-status:empty {
+	display: none;
+}
+
+.md-newsletter-status[data-state="success"] {
+	padding-left: 0.75rem;
+	border-left: 3px solid var(--md-ink);
+}
+
+.md-newsletter-status[data-state="error"] {
+	padding-left: 0.75rem;
+	border-left: 3px solid var(--md-orange-dark);
+	color: var(--md-orange-dark);
+}
+
+.md-newsletter-trap {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+/* -------------------------------------------------------------------------
    15. Details
    ---------------------------------------------------------------------- */
 
@@ -1408,6 +1611,26 @@ textarea:focus,
 		padding-right: 0;
 	}
 
+	.md-newsletter-cols.wp-block-columns {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.75rem;
+	}
+
+	.md-newsletter-cols > .wp-block-column + .wp-block-column {
+		padding-left: 0;
+		padding-top: 1.75rem;
+		border-left: 0;
+		border-top: 1px solid var(--md-rule);
+	}
+
+	.md-newsletter-row {
+		flex-direction: column;
+	}
+
+	.md-newsletter-submit {
+		width: 100%;
+	}
+
 	.md-foto-hoch img {
 		aspect-ratio: 4 / 5;
 	}
@@ -1438,7 +1661,8 @@ textarea:focus,
 	.md-footer,
 	.wp-block-navigation,
 	.md-hero-mark,
-	.wp-block-buttons {
+	.wp-block-buttons,
+	.md-newsletter-form {
 		display: none !important;
 	}
 

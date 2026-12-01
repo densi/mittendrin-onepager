@@ -8,8 +8,8 @@ Block-Theme für die Website von Mittendrin Weimar. Child-Theme von Twenty Twent
 - Ein Raster: 660 px Textspalte, 1440 px Bühne, ein Rand (`--md-gutter`) für Kopf, Sektionen und Fuß.
 - Templates für Startseite, Seiten, Beiträge, Archiv, Suche und 404.
 - Header für den One-Pager (Anker) und für Unterseiten.
-- Sechs Patterns unter „Mittendrin" im Block-Editor: Hero, Gottesdienst-Band, Willkommen, Bild und Text, Vision, Kontakt.
-- `functions.php` nur für CSS, Pattern-Kategorie und den Logo-Shortcode.
+- Sieben Patterns unter „Mittendrin" im Block-Editor: Hero, Gottesdienst-Band, Willkommen, Bild und Text, Vision, Kontakt, Newsletter.
+- `functions.php` nur für CSS, Pattern-Kategorie, den Logo-Shortcode und die Newsletter-Anmeldung.
 
 ## Gestaltung
 
@@ -28,11 +28,22 @@ Wichtig: Die Gestaltung liegt in `assets/css/mittendrin.css`, nicht in Inline-St
 
 Zu erkennen ist das daran, dass eine Änderung an der Datei auf der Seite nicht erscheint. Zurück zur Datei geht es im Site-Editor unter **Design → Vorlagen → Header** (bzw. Footer) über das Menü neben dem Namen und **Zurücksetzen**. Danach gilt wieder die Datei im Theme.
 
+## Newsletter
+
+Das Pattern „Newsletter" ist ein Zitrone-Band mit Überschrift links und dem Formular rechts. Das Formular selbst kommt aus dem Shortcode `[mittendrin_newsletter]`, damit es nur eine Quelle für Markup und Liste gibt:
+
+- **Liste.** Der Endpunkt in `functions.php` ist das Formular der alten Website (`sibforms.com/serve/MUIF…`). Beide Seiten schreiben dadurch in dieselbe Brevo-Liste. Wird das Formular in Brevo neu gebaut, ändert sich die Adresse; dann die Zeile in `functions.php` ersetzen. Die Adresse ist öffentlich, kein Geheimnis.
+- **Ohne JavaScript.** Das Formular ist ein normales `POST`-Formular; ohne JavaScript schickt es an Brevo ab und der Browser wechselt auf die Brevo-Seite.
+- **Mit JavaScript.** `assets/js/newsletter.js` schickt im Hintergrund ab und zeigt „Deine Anmeldung war erfolgreich." bzw. die Fehlermeldung im Formular an. Die Antwort von Brevo ist fremd und nicht lesbar (`no-cors`), die Meldungen liegen als `data-success`/`data-error` am Statusfeld. Fehler kommen daher nur bei Netzproblemen an; Pflichtfelder prüft der Browser vorher.
+- **Rechtliches.** Einwilligungstext, Abbestell-Hinweis und der Brevo-Absatz stehen im Shortcode, nicht im Inhalt. Wer sie ändern will, ändert sie in `functions.php`.
+
 ## Zeichen
 
 `assets/img/` enthält die Bildmarke aus dem Marken-PDF („Logo und Aufbau"): `logo-violett.png` und `logo-gelb.png` als Lockup mit dem Abstand der Vorlage, `zeichen-gelb.png` und `zeichen-orange.png` als freigestellte Marke (1200 px breit).
 
 Die Dateien in der Mediathek müssen dieselben sein. Die alten Uploads sind 356 px breit, enger beschnitten und enthalten rechts ein Stück des „M" aus dem Schriftzug; im Hero werden sie dadurch hochskaliert.
+
+`assets/img/icons/` enthält die vier Zeichen der Vision aus der alten Website (`stadt`, `schoenheit`, `gemeinschaft`, `schritt`, Font Awesome Free, CC BY 4.0). Sie werden nicht als Bild eingefügt: Jede Traum-Spalte trägt im Pattern die Klasse `md-dream-<name>`, die CSS-Maske zeichnet das Zeichen in Orange. Ein bereits eingefügter Vision-Block bringt die Klassen nicht mit; er muss einmal neu aus dem Pattern gesetzt werden, sonst bleiben die Zeichen weg.
 
 ## Update
 

@@ -4,11 +4,27 @@ Block-Theme für die Website von Mittendrin Weimar. Child-Theme von Twenty Twent
 
 ## Was drin ist
 
-- `theme.json` mit den Markenfarben (#2A1B44, #F8F4BD, #E84E0F), Figtree und der Typo-Skala.
+- `theme.json` mit Markenfarben (Tinte `#2A1B44`, Zitrone `#F8F4BD`, Orange `#E84E0F`, Papier `#FBFAF5`, Papier tief `#F1ECE0`), Figtree und der Typo-Skala.
+- Ein Raster: 660 px Textspalte, 1440 px Bühne, ein Rand (`--md-gutter`) für Kopf, Sektionen und Fuß.
 - Templates für Startseite, Seiten, Beiträge, Archiv, Suche und 404.
 - Header für den One-Pager (Anker) und für Unterseiten.
-- Vier Patterns unter „Mittendrin“ im Block-Editor.
+- Sechs Patterns unter „Mittendrin" im Block-Editor: Hero, Gottesdienst-Band, Willkommen, Bild und Text, Vision, Kontakt.
 - `functions.php` nur für CSS, Pattern-Kategorie und den Logo-Shortcode.
+
+## Gestaltung
+
+Die Seite ist als Plakat gebaut: randlose Farbfelder (Papier, Papier tief, Tinte, Zitrone), harte Kanten, keine Schatten, eine linke Kante für allen Text.
+
+- **Raster.** Jede Sektion ist ein `alignfull`-Block. Die Sektion trägt den Rand, nicht der Inhalt: `.entry-content > .wp-block-group` setzt `padding-inline`, die innere 660-px-Spalte wird über `margin-left: 0` an die Kante gezogen. Text, Bilder, Karten und Kopf sitzen dadurch auf derselben Flucht.
+- **Typo.** Figtree 300–900. Display bis 5.5 rem mit `-0.032em`, Überschriften 2.75 rem, Text 1.0625 rem/1.65. Zeiten und Daten in Tabellenziffern.
+- **Sektionen.** Padding aus `--md-section`; das Band (`.md-band`) ist flach, der Hero hoch. Feldwechsel statt Trennlinien, Linien nur in Tabellen und Listen.
+- **Zustände.** Hover-Kontraste sind geprüft (Tinte auf Zitrone 13.9:1, Papier auf Tinte 15:1); Fokusring Orange, Formularfehler in `accent-dark`, `prefers-reduced-motion` schaltet die Hero-Bewegung ab.
+
+Wichtig: Die Gestaltung liegt in `assets/css/mittendrin.css`, nicht in Inline-Styles der Blöcke. Wenn im Editor eine Sektion eingefügt wird, bringt sie kein eigenes Padding mit, sondern erbt es aus dem Theme. Änderungen an Abständen deshalb immer dort machen.
+
+## Zeichen
+
+`assets/img/zeichen-gelb.png` und `zeichen-orange.png` sind freigestellte Fassungen der Bildmarke. Die Dateien in der Mediathek müssen dieselben sein; ältere Uploads enthalten am rechten Rand ein Stück des „M" aus dem Schriftzug.
 
 ## Update
 

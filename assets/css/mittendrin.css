@@ -1338,6 +1338,11 @@ textarea,
 	background: #fff;
 	color: var(--md-ink);
 	width: 100%;
+	/* Ohne border-box addiert der Browser Innenabstand und Rahmen auf die
+	   100 %: Das Feld stand rechts rund 31 px über seinem Satzspiegel und
+	   schob auf dem Telefon die Seite waagerecht auf. */
+	box-sizing: border-box;
+	max-width: 100%;
 	transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -1372,6 +1377,7 @@ textarea:focus,
 	border-radius: 0;
 	cursor: pointer;
 	width: auto;
+	box-sizing: border-box;
 	transition: background-color 0.18s ease, color 0.18s ease;
 }
 
@@ -1494,6 +1500,7 @@ textarea:focus,
 	border: 2px solid var(--md-ink);
 	border-radius: 0;
 	cursor: pointer;
+	box-sizing: border-box;
 	transition: background-color 0.18s ease, color 0.18s ease;
 }
 

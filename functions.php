@@ -110,3 +110,84 @@ add_shortcode( 'mittendrin_newsletter', function () {
 
     return sprintf( $html, esc_url( home_url( '/datenschutz/' ) ) );
 } );
+
+/**
+ * Zeichen aus dem Theme statt aus der Mediathek.
+ * [mittendrin_zeichen variante="gelb"]          Marke für den Hero
+ * [mittendrin_zeichen variante="orange" klasse="md-card-mark"]  kleine Marke in Karten
+ *
+ * Die Marke liegt als 1200-px-PNG im Theme (assets/img/zeichen-*.png, Stand
+ * 1.1.3, nach dem Marken-PDF). Frühere Uploads waren enger beschnitten und
+ * trugen rechts noch einen Rest des „M" aus dem Schriftzug; als Bild aus der
+ * Mediathek wanderte dieser Strich in den Hero. Über den Shortcode kommt die
+ * Marke immer aus dem Theme, unabhängig davon, was in der Mediathek liegt.
+ */
+add_shortcode( 'mittendrin_zeichen', function ( $atts ) {
+    $a = shortcode_atts(
+        array(
+            'variante' => 'gelb',
+            'klasse'   => 'md-hero-mark',
+        ),
+        $atts
+    );
+
+    $datei = 'orange' === $a['variante'] ? 'zeichen-orange.png' : 'zeichen-gelb.png';
+    $pfad  = get_stylesheet_directory() . '/assets/img/' . $datei;
+    if ( ! file_exists( $pfad ) ) {
+        return '';
+    }
+
+    $groesse = @getimagesize( $pfad );
+    $breite  = $groesse ? (int) $groesse[0] : 1200;
+    $hoehe   = $groesse ? (int) $groesse[1] : 774;
+    $klasse  = trim( 'wp-block-image size-full ' . $a['klasse'] );
+
+    // alt bleibt leer: Die Marke ist Schmuck, die Aussage steht in der Überschrift.
+    return sprintf(
+        '<figure class="%s"><img src="%s" alt="" width="%d" height="%d" decoding="async" /></figure>',
+        esc_attr( $klasse ),
+        esc_url( get_stylesheet_directory_uri() . '/assets/img/' . $datei ),
+        $breite,
+        $hoehe
+    );
+} );
+
+/**
+ * Einmalige Migration: Hero-Marke aus der Mediathek durch den Shortcode ersetzen.
+ *
+ * Das Hero-Pattern hängt das Zeichen seit 1.3.1 an [mittendrin_zeichen]. Bereits
+ * gespeicherte Seiten tragen aber weiter den Bild-Block mit dem alten Upload.
+ * Diese Migration tauscht genau diesen Block einmalig in Beiträgen, Seiten und
+ * Vorlagen gegen den Shortcode und merkt sich das in einer Option.
+ */
+add_action( 'init', function () {
+    $stand = '1.3.1';
+    if ( get_option( 'mittendrin_zeichen_migration' ) === $stand ) {
+        return;
+    }
+
+    global $wpdb;
+    $ids = $wpdb->get_col(
+        "SELECT ID FROM {$wpdb->posts}
+         WHERE post_type IN ( 'post', 'page', 'wp_block', 'wp_template', 'wp_template_part' )
+           AND post_status NOT IN ( 'auto-draft', 'trash' )
+           AND post_content LIKE '%md-hero-mark%'"
+    );
+
+    $muster = '~<!-- wp:image (?=[^>]*"className":"[^"]*md-hero-mark[^"]*")[^>]*-->'
+        . '(?:(?!<!-- /wp:image -->).)*<!-- /wp:image -->~s';
+    $ersatz = '<!-- wp:shortcode -->[mittendrin_zeichen variante="gelb"]<!-- /wp:shortcode -->';
+
+    foreach ( $ids as $id ) {
+        $alt = get_post_field( 'post_content', $id );
+        $neu = preg_replace( $muster, $ersatz, $alt );
+        if ( is_string( $neu ) && $neu !== $alt ) {
+            wp_update_post( array(
+                'ID'           => (int) $id,
+                'post_content' => wp_slash( $neu ),
+            ) );
+        }
+    }
+
+    update_option( 'mittendrin_zeichen_migration', $stand );
+} );

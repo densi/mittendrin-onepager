@@ -9,7 +9,7 @@ Block-Theme für die Website von Mittendrin Weimar. Child-Theme von Twenty Twent
 - Templates für Startseite, Seiten, Beiträge, Archiv, Suche und 404.
 - Header für den One-Pager (Anker) und für Unterseiten.
 - Sieben Patterns unter „Mittendrin" im Block-Editor: Hero, Gottesdienst-Band, Willkommen, Bild und Text, Vision, Kontakt, Newsletter.
-- `functions.php` nur für CSS, Pattern-Kategorie, den Logo-Shortcode und die Newsletter-Anmeldung.
+- `functions.php` nur für CSS, Pattern-Kategorie, den Logo-Shortcode, die Newsletter-Anmeldung und `assets/js/motion.js`.
 
 ## Gestaltung
 
@@ -18,7 +18,8 @@ Die Seite ist als Plakat gebaut: randlose Farbfelder (Papier, Papier tief, Tinte
 - **Raster.** Jede Sektion ist ein `alignfull`-Block. Die Sektion trägt den Rand, nicht der Inhalt: `.entry-content > .wp-block-group` setzt `padding-inline`, die innere 660-px-Spalte wird über `margin-left: 0` an die Kante gezogen. Text, Bilder, Karten und Kopf sitzen dadurch auf derselben Flucht.
 - **Typo.** Figtree 300–900. Display bis 5.5 rem mit `-0.032em`, Überschriften 2.75 rem, Text 1.0625 rem/1.65. Zeiten und Daten in Tabellenziffern.
 - **Sektionen.** Padding aus `--md-section`; das Band (`.md-band`) ist flach, der Hero hoch. Feldwechsel statt Trennlinien, Linien nur in Tabellen und Listen.
-- **Zustände.** Hover-Kontraste sind geprüft (Tinte auf Zitrone 13.9:1, Papier auf Tinte 15:1); Fokusring Orange, Formularfehler in `accent-dark`, `prefers-reduced-motion` schaltet die Hero-Bewegung ab.
+- **Zustände.** Hover-Kontraste sind geprüft (Tinte auf Zitrone 13.9:1, Papier auf Tinte 15:1); Fokusring Orange, Formularfehler in `accent-dark`. Schaltflächen füllen sich beim Überfahren von links, Navigations- und Titelstriche ziehen auf, Zeitungszeilen bekommen eine orange Oberkante, das Zeichen in Karten und Träumen kippt leicht.
+- **Bewegung.** Ein Auftritt, ein Takt. Der Hero läuft beim Laden: die Marke steigt ins Feld, die Überschrift kommt durch eine Maske, Text und Schaltflächen folgen. Alles andere kommt erst ins Bild, wenn es ins Bild kommt (`IntersectionObserver` in `assets/js/motion.js`, Überschriften durch dieselbe Maske, Karten nur als Blende). Der Kopf klebt am Template-Teil, schrumpft beim Scrollen und trägt eine orange Lesefortschritt-Linie; die Marke im Hero zieht leicht nach. `prefers-reduced-motion: reduce` schaltet alles ab, ohne JavaScript bleibt die Seite ruhig und vollständig sichtbar, im Druck ebenso. Die Bewegung hängt an `html.md-motion`, das nur `motion.js` setzt – deshalb ist die Datei Pflicht und steht im Kopf.
 
 Wichtig: Die Gestaltung liegt in `assets/css/mittendrin.css`, nicht in Inline-Styles der Blöcke. Wenn im Editor eine Sektion eingefügt wird, bringt sie kein eigenes Padding mit, sondern erbt es aus dem Theme. Änderungen an Abständen deshalb immer dort machen.
 

@@ -16,8 +16,8 @@
 <!-- wp:column {"verticalAlignment":"center","width":"58%"} --><div class="wp-block-column is-vertically-aligned-center" style="flex-basis:58%">
 <!-- wp:group {"layout":{"type":"constrained"}} -->
 <div class="wp-block-group">
-<!-- wp:heading --><h2 class="wp-block-heading">Warum Weimar?</h2><!-- /wp:heading -->
-<!-- wp:paragraph --><p>Weimar ist klein und laut und schön. Auf dem Theaterplatz stehen Goethe und Schiller, zwei Häuser weiter wird Kaffee getrunken, und sonntags sind wir in der Alten Post. Diese Stadt braucht keine Kirche, die sich abschottet.</p><!-- /wp:paragraph -->
+<!-- wp:heading --><h2 class="wp-block-heading">Joel Ernst</h2><!-- /wp:heading -->
+<!-- wp:paragraph --><p>Seit August 2024 ist Joel Ernst als Pastor in Weimar. Neben einer großen Leidenschaft für den Fußball und guten Büchern, liebt er es darüber zu reflektieren und auszutauschen, wie eine zeitgerechte und für Weimar relevante Kirche aussieht.</p><!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 </div><!-- /wp:column -->

@@ -21,9 +21,7 @@
 <!-- /wp:group -->
 </div><!-- /wp:column -->
 <!-- wp:column {"verticalAlignment":"center","width":"40%"} --><div class="wp-block-column is-vertically-aligned-center" style="flex-basis:40%">
-<!-- wp:group {"className":"md-hero-mark","layout":{"type":"default"}} -->
-<div class="wp-block-group md-hero-mark"><!-- wp:shortcode -->[mittendrin_zeichen]<!-- /wp:shortcode --></div>
-<!-- /wp:group -->
+<!-- wp:shortcode -->[mittendrin_zeichen variante="gelb"]<!-- /wp:shortcode -->
 </div><!-- /wp:column -->
 </div>
 <!-- /wp:columns -->

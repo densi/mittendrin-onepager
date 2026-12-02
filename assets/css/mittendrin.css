@@ -190,9 +190,35 @@ hr.wp-block-separator {
 	white-space: nowrap;
 }
 
+/* Nur für Screenreader sichtbar. */
+.md-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	border: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
 /* -------------------------------------------------------------------------
    4. Kopf
    ---------------------------------------------------------------------- */
+
+/* Der Kopf klebt am Template-Teil, nicht am inneren Header: dessen Elternbox
+   ist nur so hoch wie er selbst, darin kann ein sticky Element nicht wandern.
+   Die Regel für .md-header bleibt als Rückfall, falls der Teil kein <header> ist. */
+header.wp-block-template-part:has(> .md-header) {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+}
+
+.admin-bar header.wp-block-template-part:has(> .md-header) {
+	top: 32px;
+}
 
 .md-header {
 	position: sticky;
@@ -205,6 +231,26 @@ hr.wp-block-separator {
 	padding-bottom: 0 !important;
 	background: var(--md-paper);
 	border-bottom: 1px solid var(--md-line);
+	transition: border-bottom-color 0.3s var(--md-ease);
+}
+
+/* Lesefortschritt: die orange Linie unter dem Kopf zeigt, wie weit die Seite
+   gelesen ist. Volle Breite, scaleX statt width, damit sie nicht neu rechnet. */
+.md-header::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -1px;
+	height: 2px;
+	background: var(--md-orange);
+	transform: scaleX(var(--md-progress, 0));
+	transform-origin: left center;
+	pointer-events: none;
+}
+
+.md-header.md-scrolled {
+	border-bottom-color: rgba(42, 27, 68, 0.34);
 }
 
 .admin-bar .md-header {
@@ -230,6 +276,12 @@ hr.wp-block-separator {
 .md-header .wp-block-site-logo img {
 	width: auto;
 	height: 2.75rem;
+	transition: height 0.32s var(--md-ease);
+}
+
+.md-header.md-scrolled .md-logo-bild,
+.md-header.md-scrolled .wp-block-site-logo img {
+	height: 2.25rem;
 }
 
 .md-header .md-logo-link,
@@ -264,11 +316,16 @@ hr.wp-block-separator {
 
 .md-nav a {
 	text-decoration: none;
+	background-image: linear-gradient(var(--md-orange), var(--md-orange));
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 0 2px;
+	transition: background-size 0.34s var(--md-ease);
 }
 
-.md-nav a:hover {
-	text-decoration: underline;
-	text-decoration-color: var(--md-orange);
+.md-nav a:hover,
+.md-nav a:focus-visible {
+	background-size: 100% 2px;
 }
 
 .md-nav .wp-block-navigation-item__content {
@@ -349,6 +406,9 @@ hr.wp-block-separator {
 }
 
 .wp-block-button__link {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -363,11 +423,29 @@ hr.wp-block-separator {
 	border-radius: 0;
 	background: var(--md-ink);
 	color: var(--md-paper);
-	transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+	transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Die Füllung wischt von links herein, wie eine Farbe über das Papier.
+   --md-sweep ist die Zielfarbe; der Hintergrund selbst bleibt stehen, sonst
+   wäre die Wischkante nicht zu sehen. */
+.wp-block-button__link::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--md-sweep, var(--md-lemon));
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 0.34s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.wp-block-button__link:hover::before,
+.wp-block-button__link:focus-visible::before {
+	transform: scaleX(1);
 }
 
 .wp-block-button__link:hover {
-	background: var(--md-lemon);
 	color: var(--md-ink);
 	border-color: var(--md-ink);
 }
@@ -376,10 +454,10 @@ hr.wp-block-separator {
 	background: transparent;
 	color: var(--md-ink);
 	border: 2px solid var(--md-ink);
+	--md-sweep: var(--md-ink);
 }
 
 .wp-block-button.is-style-outline .wp-block-button__link:hover {
-	background: var(--md-ink);
 	color: var(--md-paper);
 }
 
@@ -433,38 +511,34 @@ hr.wp-block-separator {
 	align-self: center;
 }
 
+/* Die Marke steht ganz im Feld: rechte Kante auf dem Rand, kein Beschnitt.
+   Sie bleibt bei rund 570 px Breite (42rem-Spalte), also unter 600 px. Damit
+   reicht der 1200-px-Satz auch auf 2x-Displays ohne Hochskalieren. */
 .md-hero-mark {
 	margin: 0;
-	align-self: end;
-	justify-self: end;
+	align-self: center;
 	width: 100%;
 	line-height: 0;
 }
 
-/* Zeichen: das SVG aus dem Shortcode bringt seine Maße mit, das alte Bild aus
-   der Mediathek funktioniert weiter. */
 .md-hero-mark img,
-.md-hero-mark .md-zeichen {
+.md-hero-mark > svg {
 	display: block;
-	width: 118%;
-	max-width: none;
+	width: 100%;
+	max-width: 100%;
 	height: auto;
-	margin-left: -2%;
-	margin-bottom: calc(-1 * clamp(2.5rem, 5vw, 4rem));
-}
-
-.md-hero-mark .md-zeichen {
-	color: var(--md-lemon);
+	margin: 0;
+	translate: 0 var(--md-parallax, 0px);
 }
 
 .md-hero .wp-block-button__link {
 	background: var(--md-lemon);
 	color: var(--md-ink);
 	border-color: var(--md-lemon);
+	--md-sweep: var(--md-paper);
 }
 
 .md-hero .wp-block-button__link:hover {
-	background: var(--md-paper);
 	border-color: var(--md-paper);
 	color: var(--md-ink);
 }
@@ -473,10 +547,10 @@ hr.wp-block-separator {
 	background: transparent;
 	color: var(--md-paper);
 	border-color: rgba(251, 250, 245, 0.55);
+	--md-sweep: var(--md-paper);
 }
 
 .md-hero .is-style-outline .wp-block-button__link:hover {
-	background: var(--md-paper);
 	color: var(--md-ink);
 	border-color: var(--md-paper);
 }
@@ -582,49 +656,128 @@ hr.wp-block-separator {
 }
 
 .md-news-row {
+	position: relative;
 	display: grid !important;
-	grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) minmax(0, 1.15fr);
+	grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
 	column-gap: clamp(1.5rem, 4vw, 4rem);
 	row-gap: 0.4rem;
 	align-items: start;
 	max-width: none !important;
 	padding-top: 1.75rem;
 	padding-bottom: 1.75rem;
-	border-top: 1px solid var(--md-rule);
 }
 
-.md-news-row:last-child {
+/* Die Regel sitzt im Pseudoelement, damit sie beim Auftritt durchziehen kann. */
+.md-news-row::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 1px;
+	background: var(--md-rule);
+	transform-origin: left center;
+}
+
+/* Beim Überfahren zieht eine orange Linie über die obere Kante: der Strich
+   sitzt auf der Regel, die Zeile selbst bewegt sich nicht. */
+.md-news-row::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background: var(--md-orange);
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+	pointer-events: none;
+}
+
+.md-news-row:hover::after,
+.md-news-row:focus-within::after {
+	transform: scaleX(1);
+}
+
+.wp-block-post-template > li:last-child > .md-news-row {
 	border-bottom: 1px solid var(--md-rule);
 }
 
-.md-news-row > .wp-block-post-date {
+.md-news-row > .md-news-thumb {
 	grid-column: 1;
-	margin: 0;
+	margin: 0 !important;
+	max-width: none !important;
+	overflow: hidden;
+}
+
+.md-news-row > .md-news-thumb a {
+	display: block;
+}
+
+.md-news-row > .md-news-thumb img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	transition: transform 0.7s var(--md-ease);
+}
+
+.md-news-row:hover > .md-news-thumb img,
+.md-news-row:focus-within > .md-news-thumb img {
+	transform: scale(1.035);
+}
+
+.md-news-row > .md-news-body {
+	grid-column: 2;
+	display: grid;
+	grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+	column-gap: clamp(1.25rem, 3vw, 2.5rem);
+	row-gap: 0.4rem;
+	align-items: start;
+	max-width: none !important;
+	margin: 0 !important;
+}
+
+.md-news-row:not(:has(> .md-news-thumb)) > .md-news-body {
+	grid-column: 1 / -1;
+}
+
+.md-news-body > .wp-block-post-date {
+	grid-column: 1;
+	margin: 0 !important;
 	padding-top: 0.4rem;
 }
 
-.md-news-row > .wp-block-post-title {
+.md-news-body > .wp-block-post-title {
 	grid-column: 2;
+	margin: 0 !important;
 	font-size: var(--wp--preset--font-size--large);
 	line-height: 1.15;
 	letter-spacing: -0.02em;
 }
 
-.md-news-row > .wp-block-post-title a {
+.md-news-body > .wp-block-post-title a {
 	text-decoration: none;
+	background-image: linear-gradient(var(--md-orange), var(--md-orange));
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 0 2px;
+	transition: background-size 0.36s var(--md-ease);
 }
 
-.md-news-row > .wp-block-post-title a:hover {
-	text-decoration: underline;
-	text-decoration-color: var(--md-orange);
+.md-news-row:hover .md-news-body > .wp-block-post-title a,
+.md-news-row:focus-within .md-news-body > .wp-block-post-title a {
+	background-size: 100% 2px;
 }
 
-.md-news-row > .wp-block-post-excerpt {
-	grid-column: 3;
-	margin: 0;
+.md-news-body > .wp-block-post-excerpt {
+	grid-column: 2;
+	margin: 0 !important;
 }
 
-.md-news-row > .wp-block-post-excerpt p {
+.md-news-body > .wp-block-post-excerpt p {
 	margin: 0;
 	max-width: 46ch;
 }
@@ -703,10 +856,17 @@ hr.wp-block-separator {
 	line-height: 0;
 }
 
-.md-card-mark img {
+.md-card-mark img,
+.md-card-mark > svg {
 	width: 100%;
 	height: auto;
 	display: block;
+	transition: transform 0.5s var(--md-ease);
+}
+
+.md-card:hover .md-card-mark img,
+.md-card:hover .md-card-mark > svg {
+	transform: rotate(-7deg) scale(1.07);
 }
 
 .md-card > *:not(.md-card-mark) {
@@ -723,6 +883,7 @@ hr.wp-block-separator {
    ---------------------------------------------------------------------- */
 
 .md-list-row {
+	position: relative;
 	display: grid !important;
 	grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
 	column-gap: clamp(1.5rem, 4vw, 4rem);
@@ -730,7 +891,17 @@ hr.wp-block-separator {
 	max-width: none !important;
 	padding-top: clamp(1.5rem, 2.6vw, 2rem);
 	padding-bottom: clamp(1.5rem, 2.6vw, 2rem);
-	border-top: 1px solid var(--md-rule);
+}
+
+.md-list-row::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 1px;
+	background: var(--md-rule);
+	transform-origin: left center;
 }
 
 .md-list {
@@ -829,6 +1000,52 @@ hr.wp-block-separator {
 	color: var(--md-paper-soft);
 }
 
+/* Die vier Träume tragen die Zeichen der alten Website (assets/img/icons).
+   Die Spalte setzt die Klasse md-dream-<name>, das Zeichen kommt aus der CSS-Maske
+   und wird über background-color eingefärbt, nicht als Bild eingefügt. */
+.md-dreams .md-dream-stadt h3::before,
+.md-dreams .md-dream-schoenheit h3::before,
+.md-dreams .md-dream-gemeinschaft h3::before,
+.md-dreams .md-dream-schritt h3::before {
+	content: "";
+	display: block;
+	width: 2.25rem;
+	height: 2.25rem;
+	margin-bottom: 0.85rem;
+	background-color: var(--md-orange);
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: left center;
+	mask-position: left center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	transition: transform 0.35s var(--md-ease);
+}
+
+.md-dreams .md-dream:hover h3::before {
+	transform: translate3d(5px, -2px, 0);
+}
+
+.md-dreams .md-dream-stadt h3::before {
+	-webkit-mask-image: url("../img/icons/stadt.svg");
+	mask-image: url("../img/icons/stadt.svg");
+}
+
+.md-dreams .md-dream-schoenheit h3::before {
+	-webkit-mask-image: url("../img/icons/schoenheit.svg");
+	mask-image: url("../img/icons/schoenheit.svg");
+}
+
+.md-dreams .md-dream-gemeinschaft h3::before {
+	-webkit-mask-image: url("../img/icons/gemeinschaft.svg");
+	mask-image: url("../img/icons/gemeinschaft.svg");
+}
+
+.md-dreams .md-dream-schritt h3::before {
+	-webkit-mask-image: url("../img/icons/schritt.svg");
+	mask-image: url("../img/icons/schritt.svg");
+}
+
 
 /* -------------------------------------------------------------------------
    11b. Terminliste (Gottesdienste)
@@ -840,9 +1057,20 @@ hr.wp-block-separator {
 }
 
 .md-term-row {
+	position: relative;
 	padding-top: clamp(1.25rem, 2.2vw, 1.75rem);
 	padding-bottom: clamp(1.25rem, 2.2vw, 1.75rem);
-	border-top: 1px solid var(--md-rule);
+}
+
+.md-term-row::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 1px;
+	background: var(--md-rule);
+	transform-origin: left center;
 }
 
 .md-terms > .md-term-row:last-child {
@@ -1036,6 +1264,42 @@ hr.wp-block-separator {
 	letter-spacing: -0.01em;
 }
 
+/* Instagram & Co.: Zeichen wie bei den Träumen als Maske, gefärbt über currentColor. */
+.md-footer-social {
+	margin-top: 1.5rem !important;
+}
+
+.md-footer-social a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.md-footer-social a:hover {
+	text-decoration: none;
+}
+
+.md-icon {
+	display: inline-block;
+	flex: none;
+	width: 1.15em;
+	height: 1.15em;
+	background-color: currentColor;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+}
+
+.md-icon-instagram {
+	-webkit-mask-image: url("../img/icons/instagram.svg");
+	mask-image: url("../img/icons/instagram.svg");
+}
+
 .md-footer .wp-block-separator {
 	margin-top: clamp(2.5rem, 5vw, 4rem);
 	margin-bottom: 1.5rem;
@@ -1077,6 +1341,11 @@ textarea,
 	background: #fff;
 	color: var(--md-ink);
 	width: 100%;
+	/* Ohne border-box addiert der Browser Innenabstand und Rahmen auf die
+	   100 %: Das Feld stand rechts rund 31 px über seinem Satzspiegel und
+	   schob auf dem Telefon die Seite waagerecht auf. */
+	box-sizing: border-box;
+	max-width: 100%;
 	transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -1111,6 +1380,7 @@ textarea:focus,
 	border-radius: 0;
 	cursor: pointer;
 	width: auto;
+	box-sizing: border-box;
 	transition: background-color 0.18s ease, color 0.18s ease;
 }
 
@@ -1150,6 +1420,187 @@ textarea:focus,
 
 .wp-block-search__inside-wrapper {
 	border: 0;
+}
+
+/* -------------------------------------------------------------------------
+   14b. Newsletter
+   ---------------------------------------------------------------------- */
+
+.md-anmeldung {
+	padding-top: clamp(2.25rem, 4vw, 3.5rem) !important;
+	padding-bottom: clamp(2.25rem, 4vw, 3.5rem) !important;
+}
+
+.md-anmeldung-cols.wp-block-columns {
+	display: grid;
+	grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+	align-items: center;
+	gap: 0;
+}
+
+.md-anmeldung-cols > .wp-block-column {
+	flex-basis: auto !important;
+	min-width: 0;
+}
+
+.md-anmeldung-cols > .wp-block-column + .wp-block-column {
+	padding-left: clamp(1.5rem, 3.5vw, 3.5rem);
+	border-left: 1px solid var(--md-rule);
+}
+
+.md-anmeldung h2 {
+	max-width: 12ch;
+}
+
+.md-anmeldung .md-lead {
+	color: rgba(42, 27, 68, 0.82);
+}
+
+.md-anmeldung a {
+	text-decoration-color: currentColor;
+}
+
+.md-anmeldung-form {
+	display: grid;
+	gap: 0.9rem;
+	max-width: 42rem;
+}
+
+.md-anmeldung-label {
+	display: block;
+	margin-bottom: 0.45rem;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	line-height: 1.4;
+	text-transform: uppercase;
+	color: rgba(42, 27, 68, 0.72);
+}
+
+.md-anmeldung-row {
+	display: flex;
+	gap: 0.65rem;
+	align-items: stretch;
+}
+
+.md-anmeldung-input {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.md-anmeldung-submit {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	flex: 0 0 auto;
+	font-family: inherit;
+	font-size: 1rem;
+	font-weight: 700;
+	min-height: 3.25rem;
+	padding: 0.8rem 1.5rem;
+	background: var(--md-ink);
+	color: var(--md-paper);
+	border: 2px solid var(--md-ink);
+	border-radius: 0;
+	cursor: pointer;
+	box-sizing: border-box;
+	transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.md-anmeldung-submit::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--md-paper);
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 0.34s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.md-anmeldung-submit:hover::before,
+.md-anmeldung-submit:focus-visible::before {
+	transform: scaleX(1);
+}
+
+.md-anmeldung-submit:hover {
+	color: var(--md-ink);
+}
+
+.md-anmeldung-submit[disabled] {
+	opacity: 0.6;
+	cursor: progress;
+}
+
+.md-anmeldung-consent {
+	display: flex;
+	gap: 0.65rem;
+	align-items: flex-start;
+	max-width: 52ch;
+	font-size: 0.9375rem;
+	line-height: 1.5;
+}
+
+.md-anmeldung-consent label,
+.md-anmeldung-consent input[type="checkbox"] {
+	cursor: pointer;
+}
+
+.md-anmeldung-consent input[type="checkbox"] {
+	flex: 0 0 auto;
+	width: 1.15rem;
+	height: 1.15rem;
+	margin: 0.15rem 0 0;
+	accent-color: var(--md-ink);
+}
+
+.md-anmeldung-form .md-form-hint {
+	margin: 0;
+	max-width: 52ch;
+	color: rgba(42, 27, 68, 0.72);
+}
+
+.md-anmeldung-note {
+	margin: 0;
+	max-width: 62ch;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	color: rgba(42, 27, 68, 0.72);
+}
+
+.md-anmeldung-note a {
+	color: inherit;
+	text-decoration-color: rgba(42, 27, 68, 0.5);
+}
+
+.md-anmeldung-status {
+	margin: 0;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.md-anmeldung-status:empty {
+	display: none;
+}
+
+.md-anmeldung-status[data-state="success"] {
+	padding-left: 0.75rem;
+	border-left: 3px solid var(--md-ink);
+}
+
+.md-anmeldung-status[data-state="error"] {
+	padding-left: 0.75rem;
+	border-left: 3px solid var(--md-orange-dark);
+	color: var(--md-orange-dark);
+}
+
+.md-anmeldung-trap {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
 }
 
 /* -------------------------------------------------------------------------
@@ -1216,7 +1667,7 @@ textarea:focus,
 	padding-bottom: clamp(1.5rem, 2.6vw, 2rem);
 }
 
-.md-post-row:last-child {
+.wp-block-post-template > li:last-child > .md-post-row {
 	border-bottom: 1px solid var(--md-rule);
 }
 
@@ -1264,20 +1715,58 @@ textarea:focus,
    17. Bewegung
    ---------------------------------------------------------------------- */
 
-@media (prefers-reduced-motion: no-preference) {
-	.md-hero-cols > .wp-block-column {
-		animation: md-rise 0.9s var(--md-ease) both;
-	}
+/* Der Auftritt gehört dem Hero: die Marke wird gemalt, die Überschrift kommt
+   durch eine Maske, Text und Schaltflächen folgen im Takt. Nur hier läuft
+   etwas von allein; der Rest der Seite bewegt sich erst beim Scrollen und beim
+   Überfahren. Alles unter html.md-motion, das motion.js setzt. */
+html.md-motion .md-hero h1 {
+	animation: md-type 0.95s var(--md-ease) 0.05s both;
+}
 
-	.md-hero-cols > .wp-block-column:last-child {
-		animation-delay: 0.1s;
+html.md-motion .md-hero .md-lead {
+	animation: md-rise 0.7s var(--md-ease) 0.3s both;
+}
+
+html.md-motion .md-hero .wp-block-buttons {
+	animation: md-rise 0.7s var(--md-ease) 0.42s both;
+}
+
+/*
+ * Die Marke wird gemalt: eine weiche Pinselkante zieht von links nach rechts
+ * darüber. Der Effekt sitzt in der Maske, die Pfade bleiben unangetastet und
+ * damit in jeder Größe scharf. Ein Bild an derselben Stelle wird genauso
+ * gemalt, deshalb beide Selektoren. 84 % bis 18 %: der Pinselrand liegt am
+ * Anfang links außerhalb der Marke und am Ende rechts außerhalb; die Zahlen
+ * gehören zur Maskenbreite von 260 %.
+ */
+html.md-motion .md-hero-mark > svg,
+html.md-motion .md-hero-mark > img {
+	-webkit-mask-image: linear-gradient(100deg, #000 0 45%, transparent 50.8%);
+	mask-image: linear-gradient(100deg, #000 0 45%, transparent 50.8%);
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-size: 260% 100%;
+	mask-size: 260% 100%;
+	animation: md-paint 1.6s cubic-bezier(0.4, 0.05, 0.45, 1) 0.2s both;
+}
+
+@keyframes md-type {
+	from {
+		opacity: 0;
+		transform: translate3d(0, 0.45em, 0);
+		clip-path: inset(-12% 0 100% 0);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+		clip-path: inset(-12% -3% -16% -3%);
 	}
 }
 
 @keyframes md-rise {
 	from {
 		opacity: 0;
-		transform: translateY(1.25rem);
+		transform: translate3d(0, 1.1rem, 0);
 	}
 	to {
 		opacity: 1;
@@ -1285,28 +1774,6 @@ textarea:focus,
 	}
 }
 
-/*
- * Das Zeichen wird gemalt: eine weiche Pinselkante zieht von links nach rechts
- * über die Marke. Die Marke selbst bleibt ein scharfes SVG, die Maske legt nur
- * fest, wie weit der Pinsel ist.
- */
-@media (prefers-reduced-motion: no-preference) {
-	.md-hero-mark img,
-	.md-hero-mark .md-zeichen {
-		-webkit-mask-image: linear-gradient(100deg, #000 0 45%, transparent 50.8%);
-		mask-image: linear-gradient(100deg, #000 0 45%, transparent 50.8%);
-		-webkit-mask-repeat: no-repeat;
-		mask-repeat: no-repeat;
-		-webkit-mask-size: 260% 100%;
-		mask-size: 260% 100%;
-		animation: md-paint 1.6s cubic-bezier(0.4, 0.05, 0.45, 1) 0.35s both;
-	}
-}
-
-/*
- * 84% bis 18%: Der Pinselrand liegt am Anfang links außerhalb der Marke und
- * am Ende rechts außerhalb. Die Zahlen gehören zur Maskenbreite von 260%.
- */
 @keyframes md-paint {
 	from {
 		-webkit-mask-position: 84% 0;
@@ -1315,6 +1782,56 @@ textarea:focus,
 	to {
 		-webkit-mask-position: 18% 0;
 		mask-position: 18% 0;
+	}
+}
+
+/* Scrollen: eine Ebene, ein Takt. Überschriften kommen durch die Maske,
+   Karten blenden nur, alles andere steigt knapp aus der Ruhelage. */
+@media (prefers-reduced-motion: no-preference) {
+	html.md-motion [data-md-rv] {
+		opacity: 0;
+		transform: translate3d(0, 1.1rem, 0);
+		transition:
+			opacity 0.6s var(--md-ease),
+			transform 0.7s var(--md-ease);
+		transition-delay: calc(var(--md-i, 0) * 70ms);
+	}
+
+	html.md-motion [data-md-rv="fade"] {
+		transform: none;
+	}
+
+	html.md-motion [data-md-rv="type"] {
+		opacity: 1;
+		transform: translate3d(0, 0.35em, 0);
+		clip-path: inset(-12% 0 100% 0);
+		transition:
+			transform 0.9s var(--md-ease),
+			clip-path 0.9s var(--md-ease);
+	}
+
+	html.md-motion [data-md-rv].md-in {
+		opacity: 1;
+		transform: none;
+	}
+
+	html.md-motion [data-md-rv="type"].md-in {
+		clip-path: inset(-12% -3% -16% -3%);
+	}
+
+	/* Die Regel über einer Zeile zieht beim Auftritt von links durch, als würde
+	   sie gesetzt. Gezeichnet wird ein Pseudoelement, die Zeile selbst steigt nur. */
+	html.md-motion .md-news-row::before,
+	html.md-motion .md-list-row::before,
+	html.md-motion .md-term-row::before {
+		transform: scaleX(0);
+		transition: transform 0.85s var(--md-ease);
+	}
+
+	html.md-motion .md-news-row.md-in::before,
+	html.md-motion .md-list-row.md-in::before,
+	html.md-motion .md-term-row.md-in::before {
+		transform: scaleX(1);
 	}
 }
 
@@ -1331,7 +1848,9 @@ textarea:focus,
 
 @media (min-width: 782px) and (max-width: 1199px) {
 	.md-hero-cols.wp-block-columns {
-		grid-template-columns: minmax(0, 58%) minmax(0, 42%);
+		/* fr statt Prozent: Prozent zählen den Spaltenabstand nicht mit und
+		   schoben die Marke über den rechten Rand hinaus. */
+		grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
 	}
 }
 
@@ -1357,7 +1876,7 @@ textarea:focus,
 	.md-hero {
 		min-height: 0;
 		padding-top: 3rem !important;
-		padding-bottom: 0 !important;
+		padding-bottom: clamp(2rem, 5vw, 3rem) !important;
 	}
 
 	.md-hero-cols.wp-block-columns {
@@ -1367,14 +1886,12 @@ textarea:focus,
 
 	.md-hero-mark {
 		width: min(72%, 20rem);
-		justify-self: end;
 	}
 
 	.md-hero-mark img,
-	.md-hero-mark .md-zeichen {
-		width: 118%;
-		margin-left: 0;
-		margin-bottom: 0;
+	.md-hero-mark > svg {
+		width: 100%;
+		margin: 0;
 	}
 
 	.md-hero .wp-block-buttons {
@@ -1417,18 +1934,32 @@ textarea:focus,
 		max-width: 100%;
 	}
 
+	.md-single-cols {
+		flex-direction: column-reverse;
+	}
+
 	.md-news-row,
 	.md-list-row {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.md-news-row > .wp-block-post-date,
-	.md-news-row > .wp-block-post-title,
-	.md-news-row > .wp-block-post-excerpt {
+	.md-news-row > .md-news-thumb {
+		grid-column: 1;
+		max-width: 15rem !important;
+	}
+
+	.md-news-row > .md-news-body {
+		grid-column: 1;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.md-news-body > .wp-block-post-date,
+	.md-news-body > .wp-block-post-title,
+	.md-news-body > .wp-block-post-excerpt {
 		grid-column: 1;
 	}
 
-	.md-news-row > .wp-block-post-date {
+	.md-news-body > .wp-block-post-date {
 		padding-top: 0;
 	}
 
@@ -1447,6 +1978,26 @@ textarea:focus,
 
 	.md-dreams .wp-block-column:last-child {
 		padding-right: 0;
+	}
+
+	.md-anmeldung-cols.wp-block-columns {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.75rem;
+	}
+
+	.md-anmeldung-cols > .wp-block-column + .wp-block-column {
+		padding-left: 0;
+		padding-top: 1.75rem;
+		border-left: 0;
+		border-top: 1px solid var(--md-rule);
+	}
+
+	.md-anmeldung-row {
+		flex-direction: column;
+	}
+
+	.md-anmeldung-submit {
+		width: 100%;
 	}
 
 	.md-foto-hoch img {
@@ -1479,8 +2030,17 @@ textarea:focus,
 	.md-footer,
 	.wp-block-navigation,
 	.md-hero-mark,
-	.wp-block-buttons {
+	.wp-block-buttons,
+	.md-anmeldung-form {
 		display: none !important;
+	}
+
+	/* Bewegung ist am Bildschirm; im Druck steht alles ruhig und vollständig. */
+	[data-md-rv] {
+		opacity: 1 !important;
+		transform: none !important;
+		clip-path: none !important;
+		transition: none !important;
 	}
 
 	body {

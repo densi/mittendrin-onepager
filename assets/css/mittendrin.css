@@ -446,21 +446,22 @@ hr.wp-block-separator {
 	align-self: center;
 }
 
+/* Die Marke steht ganz im Feld: rechte Kante auf dem Rand, kein Beschnitt.
+   Sie bleibt bei rund 570 px Breite (42rem-Spalte), also unter 600 px. Damit
+   reicht der 1200-px-Satz auch auf 2x-Displays ohne Hochskalieren. */
 .md-hero-mark {
 	margin: 0;
-	align-self: end;
-	justify-self: end;
+	align-self: center;
 	width: 100%;
 	line-height: 0;
 }
 
 .md-hero-mark img {
 	display: block;
-	width: 118%;
-	max-width: none;
+	width: 100%;
+	max-width: 100%;
 	height: auto;
-	margin-left: -2%;
-	margin-bottom: calc(-1 * clamp(2.5rem, 5vw, 4rem));
+	margin: 0;
 }
 
 .md-hero .wp-block-button__link {
@@ -1577,7 +1578,9 @@ textarea:focus,
 
 @media (min-width: 782px) and (max-width: 1199px) {
 	.md-hero-cols.wp-block-columns {
-		grid-template-columns: minmax(0, 58%) minmax(0, 42%);
+		/* fr statt Prozent: Prozent zählen den Spaltenabstand nicht mit und
+		   schoben die Marke über den rechten Rand hinaus. */
+		grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
 	}
 }
 
@@ -1603,7 +1606,7 @@ textarea:focus,
 	.md-hero {
 		min-height: 0;
 		padding-top: 3rem !important;
-		padding-bottom: 0 !important;
+		padding-bottom: clamp(2rem, 5vw, 3rem) !important;
 	}
 
 	.md-hero-cols.wp-block-columns {
@@ -1613,13 +1616,11 @@ textarea:focus,
 
 	.md-hero-mark {
 		width: min(72%, 20rem);
-		justify-self: end;
 	}
 
 	.md-hero-mark img {
-		width: 118%;
-		margin-left: 0;
-		margin-bottom: 0;
+		width: 100%;
+		margin: 0;
 	}
 
 	.md-hero .wp-block-buttons {

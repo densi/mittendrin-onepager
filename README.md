@@ -19,6 +19,7 @@ Die Seite ist als Plakat gebaut: randlose Farbfelder (Papier, Papier tief, Tinte
 - **Typo.** Figtree 300–900. Display bis 5.5 rem mit `-0.032em`, Überschriften 2.75 rem, Text 1.0625 rem/1.65. Zeiten und Daten in Tabellenziffern.
 - **Sektionen.** Padding aus `--md-section`; das Band (`.md-band`) ist flach, der Hero hoch. Feldwechsel statt Trennlinien, Linien nur in Tabellen und Listen.
 - **Zustände.** Hover-Kontraste sind geprüft (Tinte auf Zitrone 13.9:1, Papier auf Tinte 15:1); Fokusring Orange, Formularfehler in `accent-dark`, `prefers-reduced-motion` schaltet die Hero-Bewegung ab.
+- **Formularfelder.** Eingabefelder rechnen mit `box-sizing: border-box`. Ohne das addiert der Browser Innenabstand und Rahmen auf die 100 % Breite; das Feld steht dann rechts rund 31 px über seinem Satzspiegel und schiebt die Seite auf dem Telefon waagerecht auf.
 
 Wichtig: Die Gestaltung liegt in `assets/css/mittendrin.css`, nicht in Inline-Styles der Blöcke. Wenn im Editor eine Sektion eingefügt wird, bringt sie kein eigenes Padding mit, sondern erbt es aus dem Theme. Änderungen an Abständen deshalb immer dort machen.
 

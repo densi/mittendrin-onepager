@@ -190,6 +190,19 @@ hr.wp-block-separator {
 	white-space: nowrap;
 }
 
+/* Nur für Screenreader sichtbar. */
+.md-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	border: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
 /* -------------------------------------------------------------------------
    4. Kopf
    ---------------------------------------------------------------------- */
@@ -1102,6 +1115,42 @@ hr.wp-block-separator {
 	color: var(--md-lemon) !important;
 	font-weight: 700;
 	letter-spacing: -0.01em;
+}
+
+/* Instagram & Co.: Zeichen wie bei den Träumen als Maske, gefärbt über currentColor. */
+.md-footer-social {
+	margin-top: 1.5rem !important;
+}
+
+.md-footer-social a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.md-footer-social a:hover {
+	text-decoration: none;
+}
+
+.md-icon {
+	display: inline-block;
+	flex: none;
+	width: 1.15em;
+	height: 1.15em;
+	background-color: currentColor;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+}
+
+.md-icon-instagram {
+	-webkit-mask-image: url("../img/icons/instagram.svg");
+	mask-image: url("../img/icons/instagram.svg");
 }
 
 .md-footer .wp-block-separator {

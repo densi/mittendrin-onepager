@@ -45,6 +45,8 @@ Das Pattern „Newsletter" ist ein Zitrone-Band mit Überschrift links und dem F
 
 Die Dateien in der Mediathek müssen dieselben sein. Die alten Uploads sind 356 px breit, enger beschnitten und enthalten rechts ein Stück des „M" aus dem Schriftzug; im Hero werden sie dadurch hochskaliert.
 
+Deshalb hängt die Marke im Hero nicht mehr an einem Bild aus der Mediathek, sondern am Shortcode `[mittendrin_zeichen variante="gelb"]` (in `functions.php`). Er gibt das `<figure class="md-hero-mark">` mit der Datei aus dem Theme aus, samt `width`/`height` gegen Layoutsprünge und leerem `alt`, weil die Aussage in der Überschrift steht. Eine Marke in einer Karte nimmt `klasse="md-card-mark"` und `variante="orange"`. Bereits gespeicherte Seiten tauscht die Migration in `functions.php` einmalig gegen den Shortcode (Option `mittendrin_zeichen_migration`).
+
 `assets/img/icons/` enthält die vier Zeichen der Vision aus der alten Website (`stadt`, `schoenheit`, `gemeinschaft`, `schritt`, Font Awesome Free, CC BY 4.0). Sie werden nicht als Bild eingefügt: Jede Traum-Spalte trägt im Pattern die Klasse `md-dream-<name>`, die CSS-Maske zeichnet das Zeichen in Orange. Ein bereits eingefügter Vision-Block bringt die Klassen nicht mit; er muss einmal neu aus dem Pattern gesetzt werden, sonst bleiben die Zeichen weg.
 
 ## Update

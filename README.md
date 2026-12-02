@@ -30,9 +30,13 @@ Zu erkennen ist das daran, dass eine Änderung an der Datei auf der Seite nicht 
 
 ## Zeichen
 
-`assets/img/` enthält die Bildmarke aus dem Marken-PDF („Logo und Aufbau"): `logo-violett.png` und `logo-gelb.png` als Lockup mit dem Abstand der Vorlage, `zeichen-gelb.png` und `zeichen-orange.png` als freigestellte Marke (1200 px breit).
+`assets/img/zeichen.svg` ist die Bildmarke aus dem Marken-PDF („Logo und Aufbau") als Vektor: zwei Pfade, „M" und „W", ohne Schriftzug, ohne Beschnitt. Sie skaliert ohne Qualitätsverlust und wiegt 2,7 KB. Die Farbe kommt von außen (`currentColor`), im Hero ist sie Zitrone.
 
-Die Dateien in der Mediathek müssen dieselben sein. Die alten Uploads sind 356 px breit, enger beschnitten und enthalten rechts ein Stück des „M" aus dem Schriftzug; im Hero werden sie dadurch hochskaliert.
+Im Hero steht statt eines Bildes aus der Mediathek der Shortcode `[mittendrin_zeichen]`. Varianten: `gelb` (Standard), `orange`, `tinte`; mit `hoehe="0"` (Standard) gibt das Layout die Breite vor, sonst eine feste Höhe in Pixeln.
+
+Das Zeichen wird beim Laden gemalt: eine weiche Pinselkante zieht von links nach rechts über die Marke (`.md-hero-mark .md-zeichen`, Keyframes `md-paint`). Der Effekt sitzt in der Maske und nicht in den Pfaden, die Marke bleibt also scharf. Ein Bild aus der Mediathek an derselben Stelle wird genauso gemalt; bei `prefers-reduced-motion` steht es sofort.
+
+`logo-violett.png` und `logo-gelb.png` sind weiterhin die Lockups mit dem Abstand der Vorlage. Die alten Uploads in der Mediathek sind 356 px breit, enger beschnitten und enthalten rechts ein Stück des „M" aus dem Schriftzug; im Hero werden sie dadurch hochskaliert.
 
 ## Update
 

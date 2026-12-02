@@ -441,13 +441,20 @@ hr.wp-block-separator {
 	line-height: 0;
 }
 
-.md-hero-mark img {
+/* Zeichen: das SVG aus dem Shortcode bringt seine Maße mit, das alte Bild aus
+   der Mediathek funktioniert weiter. */
+.md-hero-mark img,
+.md-hero-mark .md-zeichen {
 	display: block;
 	width: 118%;
 	max-width: none;
 	height: auto;
 	margin-left: -2%;
 	margin-bottom: calc(-1 * clamp(2.5rem, 5vw, 4rem));
+}
+
+.md-hero-mark .md-zeichen {
+	color: var(--md-lemon);
 }
 
 .md-hero .wp-block-button__link {
@@ -1278,6 +1285,39 @@ textarea:focus,
 	}
 }
 
+/*
+ * Das Zeichen wird gemalt: eine weiche Pinselkante zieht von links nach rechts
+ * über die Marke. Die Marke selbst bleibt ein scharfes SVG, die Maske legt nur
+ * fest, wie weit der Pinsel ist.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	.md-hero-mark img,
+	.md-hero-mark .md-zeichen {
+		-webkit-mask-image: linear-gradient(100deg, #000 0 45%, transparent 50.8%);
+		mask-image: linear-gradient(100deg, #000 0 45%, transparent 50.8%);
+		-webkit-mask-repeat: no-repeat;
+		mask-repeat: no-repeat;
+		-webkit-mask-size: 260% 100%;
+		mask-size: 260% 100%;
+		animation: md-paint 1.6s cubic-bezier(0.4, 0.05, 0.45, 1) 0.35s both;
+	}
+}
+
+/*
+ * 84% bis 18%: Der Pinselrand liegt am Anfang links außerhalb der Marke und
+ * am Ende rechts außerhalb. Die Zahlen gehören zur Maskenbreite von 260%.
+ */
+@keyframes md-paint {
+	from {
+		-webkit-mask-position: 84% 0;
+		mask-position: 84% 0;
+	}
+	to {
+		-webkit-mask-position: 18% 0;
+		mask-position: 18% 0;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
@@ -1330,7 +1370,8 @@ textarea:focus,
 		justify-self: end;
 	}
 
-	.md-hero-mark img {
+	.md-hero-mark img,
+	.md-hero-mark .md-zeichen {
 		width: 118%;
 		margin-left: 0;
 		margin-bottom: 0;

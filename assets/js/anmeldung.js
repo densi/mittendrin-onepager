@@ -6,11 +6,11 @@
  * data-success/data-error am Statusfeld im Formular.
  */
 ( function () {
-	var forms = document.querySelectorAll( '.md-newsletter-form' );
+	var forms = document.querySelectorAll( '.md-anmeldung-form' );
 
 	Array.prototype.forEach.call( forms, function ( form ) {
-		var status = form.querySelector( '.md-newsletter-status' );
-		var button = form.querySelector( '.md-newsletter-submit' );
+		var status = form.querySelector( '.md-anmeldung-status' );
+		var button = form.querySelector( '.md-anmeldung-submit' );
 		if ( ! status || ! button ) {
 			return;
 		}

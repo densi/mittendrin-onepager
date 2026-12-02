@@ -1224,47 +1224,47 @@ textarea:focus,
    14b. Newsletter
    ---------------------------------------------------------------------- */
 
-.md-newsletter {
+.md-anmeldung {
 	padding-top: clamp(2.25rem, 4vw, 3.5rem) !important;
 	padding-bottom: clamp(2.25rem, 4vw, 3.5rem) !important;
 }
 
-.md-newsletter-cols.wp-block-columns {
+.md-anmeldung-cols.wp-block-columns {
 	display: grid;
 	grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
 	align-items: center;
 	gap: 0;
 }
 
-.md-newsletter-cols > .wp-block-column {
+.md-anmeldung-cols > .wp-block-column {
 	flex-basis: auto !important;
 	min-width: 0;
 }
 
-.md-newsletter-cols > .wp-block-column + .wp-block-column {
+.md-anmeldung-cols > .wp-block-column + .wp-block-column {
 	padding-left: clamp(1.5rem, 3.5vw, 3.5rem);
 	border-left: 1px solid var(--md-rule);
 }
 
-.md-newsletter h2 {
+.md-anmeldung h2 {
 	max-width: 12ch;
 }
 
-.md-newsletter .md-lead {
+.md-anmeldung .md-lead {
 	color: rgba(42, 27, 68, 0.82);
 }
 
-.md-newsletter a {
+.md-anmeldung a {
 	text-decoration-color: currentColor;
 }
 
-.md-newsletter-form {
+.md-anmeldung-form {
 	display: grid;
 	gap: 0.9rem;
 	max-width: 42rem;
 }
 
-.md-newsletter-label {
+.md-anmeldung-label {
 	display: block;
 	margin-bottom: 0.45rem;
 	font-size: 0.75rem;
@@ -1275,18 +1275,18 @@ textarea:focus,
 	color: rgba(42, 27, 68, 0.72);
 }
 
-.md-newsletter-row {
+.md-anmeldung-row {
 	display: flex;
 	gap: 0.65rem;
 	align-items: stretch;
 }
 
-.md-newsletter-input {
+.md-anmeldung-input {
 	flex: 1 1 auto;
 	min-width: 0;
 }
 
-.md-newsletter-submit {
+.md-anmeldung-submit {
 	flex: 0 0 auto;
 	font-family: inherit;
 	font-size: 1rem;
@@ -1301,17 +1301,17 @@ textarea:focus,
 	transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-.md-newsletter-submit:hover {
+.md-anmeldung-submit:hover {
 	background: var(--md-paper);
 	color: var(--md-ink);
 }
 
-.md-newsletter-submit[disabled] {
+.md-anmeldung-submit[disabled] {
 	opacity: 0.6;
 	cursor: progress;
 }
 
-.md-newsletter-consent {
+.md-anmeldung-consent {
 	display: flex;
 	gap: 0.65rem;
 	align-items: flex-start;
@@ -1320,12 +1320,12 @@ textarea:focus,
 	line-height: 1.5;
 }
 
-.md-newsletter-consent label,
-.md-newsletter-consent input[type="checkbox"] {
+.md-anmeldung-consent label,
+.md-anmeldung-consent input[type="checkbox"] {
 	cursor: pointer;
 }
 
-.md-newsletter-consent input[type="checkbox"] {
+.md-anmeldung-consent input[type="checkbox"] {
 	flex: 0 0 auto;
 	width: 1.15rem;
 	height: 1.15rem;
@@ -1333,13 +1333,13 @@ textarea:focus,
 	accent-color: var(--md-ink);
 }
 
-.md-newsletter-form .md-form-hint {
+.md-anmeldung-form .md-form-hint {
 	margin: 0;
 	max-width: 52ch;
 	color: rgba(42, 27, 68, 0.72);
 }
 
-.md-newsletter-note {
+.md-anmeldung-note {
 	margin: 0;
 	max-width: 62ch;
 	font-size: 0.75rem;
@@ -1347,34 +1347,34 @@ textarea:focus,
 	color: rgba(42, 27, 68, 0.72);
 }
 
-.md-newsletter-note a {
+.md-anmeldung-note a {
 	color: inherit;
 	text-decoration-color: rgba(42, 27, 68, 0.5);
 }
 
-.md-newsletter-status {
+.md-anmeldung-status {
 	margin: 0;
 	font-size: 0.9375rem;
 	font-weight: 600;
 	line-height: 1.5;
 }
 
-.md-newsletter-status:empty {
+.md-anmeldung-status:empty {
 	display: none;
 }
 
-.md-newsletter-status[data-state="success"] {
+.md-anmeldung-status[data-state="success"] {
 	padding-left: 0.75rem;
 	border-left: 3px solid var(--md-ink);
 }
 
-.md-newsletter-status[data-state="error"] {
+.md-anmeldung-status[data-state="error"] {
 	padding-left: 0.75rem;
 	border-left: 3px solid var(--md-orange-dark);
 	color: var(--md-orange-dark);
 }
 
-.md-newsletter-trap {
+.md-anmeldung-trap {
 	position: absolute;
 	left: -9999px;
 	width: 1px;
@@ -1659,23 +1659,23 @@ textarea:focus,
 		padding-right: 0;
 	}
 
-	.md-newsletter-cols.wp-block-columns {
+	.md-anmeldung-cols.wp-block-columns {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 1.75rem;
 	}
 
-	.md-newsletter-cols > .wp-block-column + .wp-block-column {
+	.md-anmeldung-cols > .wp-block-column + .wp-block-column {
 		padding-left: 0;
 		padding-top: 1.75rem;
 		border-left: 0;
 		border-top: 1px solid var(--md-rule);
 	}
 
-	.md-newsletter-row {
+	.md-anmeldung-row {
 		flex-direction: column;
 	}
 
-	.md-newsletter-submit {
+	.md-anmeldung-submit {
 		width: 100%;
 	}
 
@@ -1710,7 +1710,7 @@ textarea:focus,
 	.wp-block-navigation,
 	.md-hero-mark,
 	.wp-block-buttons,
-	.md-newsletter-form {
+	.md-anmeldung-form {
 		display: none !important;
 	}
 

@@ -6,10 +6,10 @@
  * Inserter: yes
  */
 ?>
-<!-- wp:group {"align":"full","anchor":"newsletter","className":"md-newsletter","backgroundColor":"signal","textColor":"contrast","layout":{"type":"default"}} -->
-<div class="wp-block-group alignfull md-newsletter has-signal-background-color has-contrast-color has-text-color has-background" id="newsletter">
-<!-- wp:columns {"verticalAlignment":"center","className":"md-newsletter-cols"} -->
-<div class="wp-block-columns are-vertically-aligned-center md-newsletter-cols">
+<!-- wp:group {"align":"full","anchor":"anmeldung","className":"md-anmeldung","backgroundColor":"signal","textColor":"contrast","layout":{"type":"default"}} -->
+<div class="wp-block-group alignfull md-anmeldung has-signal-background-color has-contrast-color has-text-color has-background" id="anmeldung">
+<!-- wp:columns {"verticalAlignment":"center","className":"md-anmeldung-cols"} -->
+<div class="wp-block-columns are-vertically-aligned-center md-anmeldung-cols">
 <!-- wp:column {"verticalAlignment":"center","width":"38%"} --><div class="wp-block-column is-vertically-aligned-center" style="flex-basis:38%">
 <!-- wp:group {"layout":{"type":"constrained"}} -->
 <div class="wp-block-group">

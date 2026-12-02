@@ -35,8 +35,8 @@
 <!-- wp:paragraph --><p>Wir wollen für Menschen da sein, ganz egal, wie viel du mit Kirche anfangen kannst. Echte Gemeinschaft ist nicht immer einfach, doch sie bietet uns den Rahmen, um Freiheit zu erleben, unser Potenzial zu entdecken, füreinander da zu sein und uns gegenseitig herauszufordern. Echte Gemeinschaft ist entscheidend, um sowohl persönlich als auch geistlich den nächsten Schritt zu gehen.</p><!-- /wp:paragraph -->
 </div><!-- /wp:column -->
 <!-- wp:column {"width":"50%","className":"md-dream md-dream-schritt"} --><div class="wp-block-column md-dream md-dream-schritt" style="flex-basis:50%">
-<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Den nächsten Schritt gehen</h3><!-- /wp:heading -->
-<!-- wp:paragraph --><p>Wir verstehen, dass jeder andere Vorprägungen mitbringt. In Weimar ist der Glaube an Gott für viele unplausibel geworden. Jeder Schritt ist wertvoll.</p><!-- /wp:paragraph -->
+<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Einen nächsten Schritt auf Jesus zugehen</h3><!-- /wp:heading -->
+<!-- wp:paragraph --><p>Wir wollen die Grundlagen des christlichen Glaubens für unseren Alltag in Weimar entdecken und anwenden. Wir verstehen, dass wir dabei alle unterschiedliche Vorprägungen haben und in Weimar der Glaube an Gott immer unplausibler und unglaubwürdiger geworden ist. Jeder Schritt ist wertvoll.</p><!-- /wp:paragraph -->
 </div><!-- /wp:column -->
 </div>
 <!-- /wp:columns -->

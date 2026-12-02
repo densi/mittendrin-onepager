@@ -207,6 +207,19 @@ hr.wp-block-separator {
    4. Kopf
    ---------------------------------------------------------------------- */
 
+/* Der Kopf klebt am Template-Teil, nicht am inneren Header: dessen Elternbox
+   ist nur so hoch wie er selbst, darin kann ein sticky Element nicht wandern.
+   Die Regel für .md-header bleibt als Rückfall, falls der Teil kein <header> ist. */
+header.wp-block-template-part:has(> .md-header) {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+}
+
+.admin-bar header.wp-block-template-part:has(> .md-header) {
+	top: 32px;
+}
+
 .md-header {
 	position: sticky;
 	top: 0;
@@ -218,6 +231,26 @@ hr.wp-block-separator {
 	padding-bottom: 0 !important;
 	background: var(--md-paper);
 	border-bottom: 1px solid var(--md-line);
+	transition: border-bottom-color 0.3s var(--md-ease);
+}
+
+/* Lesefortschritt: die orange Linie unter dem Kopf zeigt, wie weit die Seite
+   gelesen ist. Volle Breite, scaleX statt width, damit sie nicht neu rechnet. */
+.md-header::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -1px;
+	height: 2px;
+	background: var(--md-orange);
+	transform: scaleX(var(--md-progress, 0));
+	transform-origin: left center;
+	pointer-events: none;
+}
+
+.md-header.md-scrolled {
+	border-bottom-color: rgba(42, 27, 68, 0.34);
 }
 
 .admin-bar .md-header {
@@ -243,6 +276,12 @@ hr.wp-block-separator {
 .md-header .wp-block-site-logo img {
 	width: auto;
 	height: 2.75rem;
+	transition: height 0.32s var(--md-ease);
+}
+
+.md-header.md-scrolled .md-logo-bild,
+.md-header.md-scrolled .wp-block-site-logo img {
+	height: 2.25rem;
 }
 
 .md-header .md-logo-link,
@@ -277,11 +316,16 @@ hr.wp-block-separator {
 
 .md-nav a {
 	text-decoration: none;
+	background-image: linear-gradient(var(--md-orange), var(--md-orange));
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 0 2px;
+	transition: background-size 0.34s var(--md-ease);
 }
 
-.md-nav a:hover {
-	text-decoration: underline;
-	text-decoration-color: var(--md-orange);
+.md-nav a:hover,
+.md-nav a:focus-visible {
+	background-size: 100% 2px;
 }
 
 .md-nav .wp-block-navigation-item__content {
@@ -362,6 +406,9 @@ hr.wp-block-separator {
 }
 
 .wp-block-button__link {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -376,11 +423,29 @@ hr.wp-block-separator {
 	border-radius: 0;
 	background: var(--md-ink);
 	color: var(--md-paper);
-	transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+	transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Die Füllung wischt von links herein, wie eine Farbe über das Papier.
+   --md-sweep ist die Zielfarbe; der Hintergrund selbst bleibt stehen, sonst
+   wäre die Wischkante nicht zu sehen. */
+.wp-block-button__link::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--md-sweep, var(--md-lemon));
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 0.34s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.wp-block-button__link:hover::before,
+.wp-block-button__link:focus-visible::before {
+	transform: scaleX(1);
 }
 
 .wp-block-button__link:hover {
-	background: var(--md-lemon);
 	color: var(--md-ink);
 	border-color: var(--md-ink);
 }
@@ -389,10 +454,10 @@ hr.wp-block-separator {
 	background: transparent;
 	color: var(--md-ink);
 	border: 2px solid var(--md-ink);
+	--md-sweep: var(--md-ink);
 }
 
 .wp-block-button.is-style-outline .wp-block-button__link:hover {
-	background: var(--md-ink);
 	color: var(--md-paper);
 }
 
@@ -462,16 +527,17 @@ hr.wp-block-separator {
 	max-width: 100%;
 	height: auto;
 	margin: 0;
+	translate: 0 var(--md-parallax, 0px);
 }
 
 .md-hero .wp-block-button__link {
 	background: var(--md-lemon);
 	color: var(--md-ink);
 	border-color: var(--md-lemon);
+	--md-sweep: var(--md-paper);
 }
 
 .md-hero .wp-block-button__link:hover {
-	background: var(--md-paper);
 	border-color: var(--md-paper);
 	color: var(--md-ink);
 }
@@ -480,10 +546,10 @@ hr.wp-block-separator {
 	background: transparent;
 	color: var(--md-paper);
 	border-color: rgba(251, 250, 245, 0.55);
+	--md-sweep: var(--md-paper);
 }
 
 .md-hero .is-style-outline .wp-block-button__link:hover {
-	background: var(--md-paper);
 	color: var(--md-ink);
 	border-color: var(--md-paper);
 }
@@ -589,6 +655,7 @@ hr.wp-block-separator {
 }
 
 .md-news-row {
+	position: relative;
 	display: grid !important;
 	grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
 	column-gap: clamp(1.5rem, 4vw, 4rem);
@@ -597,7 +664,39 @@ hr.wp-block-separator {
 	max-width: none !important;
 	padding-top: 1.75rem;
 	padding-bottom: 1.75rem;
-	border-top: 1px solid var(--md-rule);
+}
+
+/* Die Regel sitzt im Pseudoelement, damit sie beim Auftritt durchziehen kann. */
+.md-news-row::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 1px;
+	background: var(--md-rule);
+	transform-origin: left center;
+}
+
+/* Beim Überfahren zieht eine orange Linie über die obere Kante: der Strich
+   sitzt auf der Regel, die Zeile selbst bewegt sich nicht. */
+.md-news-row::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background: var(--md-orange);
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+	pointer-events: none;
+}
+
+.md-news-row:hover::after,
+.md-news-row:focus-within::after {
+	transform: scaleX(1);
 }
 
 .wp-block-post-template > li:last-child > .md-news-row {
@@ -608,6 +707,7 @@ hr.wp-block-separator {
 	grid-column: 1;
 	margin: 0 !important;
 	max-width: none !important;
+	overflow: hidden;
 }
 
 .md-news-row > .md-news-thumb a {
@@ -620,6 +720,12 @@ hr.wp-block-separator {
 	height: auto;
 	aspect-ratio: 4 / 5;
 	object-fit: cover;
+	transition: transform 0.7s var(--md-ease);
+}
+
+.md-news-row:hover > .md-news-thumb img,
+.md-news-row:focus-within > .md-news-thumb img {
+	transform: scale(1.035);
 }
 
 .md-news-row > .md-news-body {
@@ -653,11 +759,16 @@ hr.wp-block-separator {
 
 .md-news-body > .wp-block-post-title a {
 	text-decoration: none;
+	background-image: linear-gradient(var(--md-orange), var(--md-orange));
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 0 2px;
+	transition: background-size 0.36s var(--md-ease);
 }
 
-.md-news-body > .wp-block-post-title a:hover {
-	text-decoration: underline;
-	text-decoration-color: var(--md-orange);
+.md-news-row:hover .md-news-body > .wp-block-post-title a,
+.md-news-row:focus-within .md-news-body > .wp-block-post-title a {
+	background-size: 100% 2px;
 }
 
 .md-news-body > .wp-block-post-excerpt {
@@ -748,6 +859,11 @@ hr.wp-block-separator {
 	width: 100%;
 	height: auto;
 	display: block;
+	transition: transform 0.5s var(--md-ease);
+}
+
+.md-card:hover .md-card-mark img {
+	transform: rotate(-7deg) scale(1.07);
 }
 
 .md-card > *:not(.md-card-mark) {
@@ -764,6 +880,7 @@ hr.wp-block-separator {
    ---------------------------------------------------------------------- */
 
 .md-list-row {
+	position: relative;
 	display: grid !important;
 	grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
 	column-gap: clamp(1.5rem, 4vw, 4rem);
@@ -771,7 +888,17 @@ hr.wp-block-separator {
 	max-width: none !important;
 	padding-top: clamp(1.5rem, 2.6vw, 2rem);
 	padding-bottom: clamp(1.5rem, 2.6vw, 2rem);
-	border-top: 1px solid var(--md-rule);
+}
+
+.md-list-row::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 1px;
+	background: var(--md-rule);
+	transform-origin: left center;
 }
 
 .md-list {
@@ -889,6 +1016,11 @@ hr.wp-block-separator {
 	mask-position: left center;
 	-webkit-mask-size: contain;
 	mask-size: contain;
+	transition: transform 0.35s var(--md-ease);
+}
+
+.md-dreams .md-dream:hover h3::before {
+	transform: translate3d(5px, -2px, 0);
 }
 
 .md-dreams .md-dream-stadt h3::before {
@@ -922,9 +1054,20 @@ hr.wp-block-separator {
 }
 
 .md-term-row {
+	position: relative;
 	padding-top: clamp(1.25rem, 2.2vw, 1.75rem);
 	padding-bottom: clamp(1.25rem, 2.2vw, 1.75rem);
-	border-top: 1px solid var(--md-rule);
+}
+
+.md-term-row::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 1px;
+	background: var(--md-rule);
+	transform-origin: left center;
 }
 
 .md-terms > .md-term-row:last-child {
@@ -1343,6 +1486,9 @@ textarea:focus,
 }
 
 .md-anmeldung-submit {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
 	flex: 0 0 auto;
 	font-family: inherit;
 	font-size: 1rem;
@@ -1358,8 +1504,23 @@ textarea:focus,
 	transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-.md-anmeldung-submit:hover {
+.md-anmeldung-submit::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
 	background: var(--md-paper);
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 0.34s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.md-anmeldung-submit:hover::before,
+.md-anmeldung-submit:focus-visible::before {
+	transform: scaleX(1);
+}
+
+.md-anmeldung-submit:hover {
 	color: var(--md-ink);
 }
 
@@ -1551,24 +1712,108 @@ textarea:focus,
    17. Bewegung
    ---------------------------------------------------------------------- */
 
-@media (prefers-reduced-motion: no-preference) {
-	.md-hero-cols > .wp-block-column {
-		animation: md-rise 0.9s var(--md-ease) both;
-	}
+/* Der Auftritt gehört dem Hero: die Marke steigt ins Feld, die Überschrift
+   kommt durch eine Maske, Text und Schaltflächen folgen im Takt. Nur hier
+   läuft etwas von allein; der Rest der Seite bewegt sich erst beim Scrollen
+   und beim Überfahren. Alles unter html.md-motion, das motion.js setzt. */
+html.md-motion .md-hero h1 {
+	animation: md-type 0.95s var(--md-ease) 0.05s both;
+}
 
-	.md-hero-cols > .wp-block-column:last-child {
-		animation-delay: 0.1s;
+html.md-motion .md-hero .md-lead {
+	animation: md-rise 0.7s var(--md-ease) 0.3s both;
+}
+
+html.md-motion .md-hero .wp-block-buttons {
+	animation: md-rise 0.7s var(--md-ease) 0.42s both;
+}
+
+html.md-motion .md-hero-mark {
+	animation: md-mark 1.15s var(--md-ease) 0.14s both;
+}
+
+@keyframes md-type {
+	from {
+		opacity: 0;
+		transform: translate3d(0, 0.45em, 0);
+		clip-path: inset(-12% 0 100% 0);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+		clip-path: inset(-12% -3% -16% -3%);
 	}
 }
 
 @keyframes md-rise {
 	from {
 		opacity: 0;
-		transform: translateY(1.25rem);
+		transform: translate3d(0, 1.1rem, 0);
 	}
 	to {
 		opacity: 1;
 		transform: none;
+	}
+}
+
+@keyframes md-mark {
+	from {
+		opacity: 0;
+		transform: translate3d(0, 2.25rem, 0) scale(0.94);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* Scrollen: eine Ebene, ein Takt. Überschriften kommen durch die Maske,
+   Karten blenden nur, alles andere steigt knapp aus der Ruhelage. */
+@media (prefers-reduced-motion: no-preference) {
+	html.md-motion [data-md-rv] {
+		opacity: 0;
+		transform: translate3d(0, 1.1rem, 0);
+		transition:
+			opacity 0.6s var(--md-ease),
+			transform 0.7s var(--md-ease);
+		transition-delay: calc(var(--md-i, 0) * 70ms);
+	}
+
+	html.md-motion [data-md-rv="fade"] {
+		transform: none;
+	}
+
+	html.md-motion [data-md-rv="type"] {
+		opacity: 1;
+		transform: translate3d(0, 0.35em, 0);
+		clip-path: inset(-12% 0 100% 0);
+		transition:
+			transform 0.9s var(--md-ease),
+			clip-path 0.9s var(--md-ease);
+	}
+
+	html.md-motion [data-md-rv].md-in {
+		opacity: 1;
+		transform: none;
+	}
+
+	html.md-motion [data-md-rv="type"].md-in {
+		clip-path: inset(-12% -3% -16% -3%);
+	}
+
+	/* Die Regel über einer Zeile zieht beim Auftritt von links durch, als würde
+	   sie gesetzt. Gezeichnet wird ein Pseudoelement, die Zeile selbst steigt nur. */
+	html.md-motion .md-news-row::before,
+	html.md-motion .md-list-row::before,
+	html.md-motion .md-term-row::before {
+		transform: scaleX(0);
+		transition: transform 0.85s var(--md-ease);
+	}
+
+	html.md-motion .md-news-row.md-in::before,
+	html.md-motion .md-list-row.md-in::before,
+	html.md-motion .md-term-row.md-in::before {
+		transform: scaleX(1);
 	}
 }
 
@@ -1769,6 +2014,14 @@ textarea:focus,
 	.wp-block-buttons,
 	.md-anmeldung-form {
 		display: none !important;
+	}
+
+	/* Bewegung ist am Bildschirm; im Druck steht alles ruhig und vollständig. */
+	[data-md-rv] {
+		opacity: 1 !important;
+		transform: none !important;
+		clip-path: none !important;
+		transition: none !important;
 	}
 
 	body {

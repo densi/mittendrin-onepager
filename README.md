@@ -9,7 +9,7 @@ Block-Theme für die Website von Mittendrin Weimar. Child-Theme von Twenty Twent
 - Templates für Startseite, Seiten, Beiträge, Archiv, Suche und 404.
 - Header für den One-Pager (Anker) und für Unterseiten.
 - Sieben Patterns unter „Mittendrin" im Block-Editor: Hero, Gottesdienst-Band, Willkommen, Bild und Text, Vision, Kontakt, Newsletter.
-- `functions.php` nur für CSS, Pattern-Kategorie, den Logo-Shortcode und die Newsletter-Anmeldung.
+- `functions.php` nur für CSS, Pattern-Kategorie, den Logo-Shortcode, die Newsletter-Anmeldung und `assets/js/motion.js`.
 
 ## Gestaltung
 

@@ -18,6 +18,20 @@ add_action( 'wp_enqueue_scripts', function () {
             (string) filemtime( $css )
         );
     }
+
+    // Bewegung im Kopf einhängen: die Klasse md-motion muss vor dem ersten
+    // Aufbau sitzen, sonst blitzt der Hero kurz auf. Ohne die Datei bleibt
+    // die Seite ruhig stehen.
+    $js = get_stylesheet_directory() . '/assets/js/motion.js';
+    if ( file_exists( $js ) ) {
+        wp_enqueue_script(
+            'mittendrin-motion',
+            get_stylesheet_directory_uri() . '/assets/js/motion.js',
+            array(),
+            (string) filemtime( $js ),
+            array( 'in_footer' => false )
+        );
+    }
 } );
 
 add_action( 'init', function () {

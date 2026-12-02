@@ -37,6 +37,7 @@ Das Pattern „Newsletter" ist ein Zitrone-Band mit Überschrift links und dem F
 - **Mit JavaScript.** `assets/js/anmeldung.js` schickt im Hintergrund ab und zeigt „Deine Anmeldung war erfolgreich." bzw. die Fehlermeldung im Formular an. Die Antwort von Brevo ist fremd und nicht lesbar (`no-cors`), die Meldungen liegen als `data-success`/`data-error` am Statusfeld. Fehler kommen daher nur bei Netzproblemen an; Pflichtfelder prüft der Browser vorher.
 - **Rechtliches.** Einwilligungstext, Abbestell-Hinweis und der Brevo-Absatz stehen im Shortcode, nicht im Inhalt. Wer sie ändern will, ändert sie in `functions.php`.
 - **Namen.** Der Anker heißt `#anmeldung`, die Klassen heißen `md-anmeldung…`, nicht „newsletter". Die Annoyance-Liste von uBlock (Fanboy) enthält die generische Regel `##.md-newsletter` und blendet damit das ganze Band aus. Der sichtbare Text „Newsletter" und der Shortcode `[mittendrin_newsletter]` bleiben, weil der Shortcode in den Seiteninhalten steht. Wer die Klassennamen zurückändert, holt das Ausblenden zurück.
+- **Alte Blöcke.** Ein Pattern ändert nur neue Einfügungen; bereits gespeicherte Blöcke behalten ihre Klassen. Deshalb ersetzt `functions.php` beim ersten Aufruf nach dem Update einmalig `md-newsletter`, `anchor="newsletter"` und `id="newsletter"` in Beiträgen, Seiten und Vorlagen (Option `mittendrin_inhalt_migration`). Erst danach ist das Band auch mit uBlock sichtbar. Wer die Blöcke im Editor schon von Hand ersetzt hat, muss nichts tun; die Migration findet dann nichts.
 
 ## Zeichen
 

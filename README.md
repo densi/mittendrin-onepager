@@ -44,7 +44,7 @@ Das Pattern „Newsletter" ist ein Zitrone-Band mit Überschrift links und dem F
 
 `assets/img/zeichen.svg` ist die Bildmarke aus dem Marken-PDF („Logo und Aufbau") als Vektor: zwei Pfade, „M" und „W", ohne Schriftzug, ohne Beschnitt, 2,7 KB. Die PNGs aus 1.1.3 (`zeichen-gelb.png`, `zeichen-orange.png`) bleiben als Rückfall im Theme, der Hero nimmt sie nicht mehr.
 
-Im Hero hängt die Marke am Shortcode `[mittendrin_zeichen variante="gelb"]` in `functions.php`. Er gibt ein `<figure class="md-hero-mark">` mit dem SVG als Markup aus — deshalb kann CSS es malen, und es ist in jeder Größe scharf. `variante` färbt über die Marken-Variablen (`gelb`, `orange`, `tinte`), `klasse="md-card-mark"` macht daraus die kleine Marke in einer Karte. Das `alt` bleibt leer: Die Aussage steht in der Überschrift.
+Im Hero hängt die Marke am Shortcode `[mittendrin_zeichen variante="gelb"]` in `functions.php`. Er gibt ein `<figure class="md-hero-mark">` mit dem SVG als Markup aus — deshalb kann CSS es malen, und es ist in jeder Größe scharf. `variante` färbt über die Marken-Variablen (`gelb`, `orange`, `tinte`), `klasse="md-card-mark"` macht daraus die kleine Marke in einer Karte. Die Marke ist Schmuck: das SVG trägt `aria-hidden`, die Aussage steht in der Überschrift.
 
 Bereits gespeicherte Seiten tragen noch den alten Bild-Block mit dem Upload aus der Mediathek. Den tauscht die Migration in `functions.php` einmalig gegen den Shortcode (Option `mittendrin_zeichen_migration`).
 

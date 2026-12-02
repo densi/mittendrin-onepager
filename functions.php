@@ -110,3 +110,45 @@ add_shortcode( 'mittendrin_newsletter', function () {
 
     return sprintf( $html, esc_url( home_url( '/datenschutz/' ) ) );
 } );
+
+/**
+ * Einmalige Migration: alte Newsletter-Namen im Inhalt ersetzen.
+ *
+ * Bis 1.2.2 trug das Band die Klasse md-newsletter; die Annoyance-Liste von
+ * uBlock blendet genau diese Klasse aus. Das Pattern heißt seit 1.2.2
+ * md-anmeldung, aber bereits eingefügte Blöcke liegen mit den alten Namen im
+ * Inhalt und werden vom Pattern nicht mehr erreicht. Diese Migration ersetzt
+ * sie einmalig in Beiträgen, Seiten und Vorlagen, damit das Band wieder
+ * sichtbar ist, ohne die Sektion im Editor neu einfügen zu müssen.
+ */
+add_action( 'init', function () {
+    $stand = '1.2.3';
+    if ( get_option( 'mittendrin_inhalt_migration' ) === $stand ) {
+        return;
+    }
+
+    global $wpdb;
+    $ids = $wpdb->get_col(
+        "SELECT ID FROM {$wpdb->posts}
+         WHERE post_type IN ( 'post', 'page', 'wp_block', 'wp_template', 'wp_template_part' )
+           AND post_status NOT IN ( 'auto-draft', 'trash' )
+           AND post_content LIKE '%md-newsletter%'"
+    );
+
+    foreach ( $ids as $id ) {
+        $alt = get_post_field( 'post_content', $id );
+        $neu = str_replace(
+            array( 'md-newsletter', '"anchor":"newsletter"', 'id="newsletter"' ),
+            array( 'md-anmeldung', '"anchor":"anmeldung"', 'id="anmeldung"' ),
+            $alt
+        );
+        if ( $neu !== $alt ) {
+            wp_update_post( array(
+                'ID'           => (int) $id,
+                'post_content' => wp_slash( $neu ),
+            ) );
+        }
+    }
+
+    update_option( 'mittendrin_inhalt_migration', $stand );
+} );

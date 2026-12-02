@@ -521,7 +521,8 @@ header.wp-block-template-part:has(> .md-header) {
 	line-height: 0;
 }
 
-.md-hero-mark img {
+.md-hero-mark img,
+.md-hero-mark > svg {
 	display: block;
 	width: 100%;
 	max-width: 100%;
@@ -855,14 +856,16 @@ header.wp-block-template-part:has(> .md-header) {
 	line-height: 0;
 }
 
-.md-card-mark img {
+.md-card-mark img,
+.md-card-mark > svg {
 	width: 100%;
 	height: auto;
 	display: block;
 	transition: transform 0.5s var(--md-ease);
 }
 
-.md-card:hover .md-card-mark img {
+.md-card:hover .md-card-mark img,
+.md-card:hover .md-card-mark > svg {
 	transform: rotate(-7deg) scale(1.07);
 }
 
@@ -1712,10 +1715,10 @@ textarea:focus,
    17. Bewegung
    ---------------------------------------------------------------------- */
 
-/* Der Auftritt gehört dem Hero: die Marke steigt ins Feld, die Überschrift
-   kommt durch eine Maske, Text und Schaltflächen folgen im Takt. Nur hier
-   läuft etwas von allein; der Rest der Seite bewegt sich erst beim Scrollen
-   und beim Überfahren. Alles unter html.md-motion, das motion.js setzt. */
+/* Der Auftritt gehört dem Hero: die Marke wird gemalt, die Überschrift kommt
+   durch eine Maske, Text und Schaltflächen folgen im Takt. Nur hier läuft
+   etwas von allein; der Rest der Seite bewegt sich erst beim Scrollen und beim
+   Überfahren. Alles unter html.md-motion, das motion.js setzt. */
 html.md-motion .md-hero h1 {
 	animation: md-type 0.95s var(--md-ease) 0.05s both;
 }
@@ -1728,8 +1731,23 @@ html.md-motion .md-hero .wp-block-buttons {
 	animation: md-rise 0.7s var(--md-ease) 0.42s both;
 }
 
-html.md-motion .md-hero-mark {
-	animation: md-mark 1.15s var(--md-ease) 0.14s both;
+/*
+ * Die Marke wird gemalt: eine weiche Pinselkante zieht von links nach rechts
+ * darüber. Der Effekt sitzt in der Maske, die Pfade bleiben unangetastet und
+ * damit in jeder Größe scharf. Ein Bild an derselben Stelle wird genauso
+ * gemalt, deshalb beide Selektoren. 84 % bis 18 %: der Pinselrand liegt am
+ * Anfang links außerhalb der Marke und am Ende rechts außerhalb; die Zahlen
+ * gehören zur Maskenbreite von 260 %.
+ */
+html.md-motion .md-hero-mark > svg,
+html.md-motion .md-hero-mark > img {
+	-webkit-mask-image: linear-gradient(100deg, #000 0 45%, transparent 50.8%);
+	mask-image: linear-gradient(100deg, #000 0 45%, transparent 50.8%);
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-size: 260% 100%;
+	mask-size: 260% 100%;
+	animation: md-paint 1.6s cubic-bezier(0.4, 0.05, 0.45, 1) 0.2s both;
 }
 
 @keyframes md-type {
@@ -1756,14 +1774,14 @@ html.md-motion .md-hero-mark {
 	}
 }
 
-@keyframes md-mark {
+@keyframes md-paint {
 	from {
-		opacity: 0;
-		transform: translate3d(0, 2.25rem, 0) scale(0.94);
+		-webkit-mask-position: 84% 0;
+		mask-position: 84% 0;
 	}
 	to {
-		opacity: 1;
-		transform: none;
+		-webkit-mask-position: 18% 0;
+		mask-position: 18% 0;
 	}
 }
 
@@ -1870,7 +1888,8 @@ html.md-motion .md-hero-mark {
 		width: min(72%, 20rem);
 	}
 
-	.md-hero-mark img {
+	.md-hero-mark img,
+	.md-hero-mark > svg {
 		width: 100%;
 		margin: 0;
 	}

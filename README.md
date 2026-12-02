@@ -42,13 +42,15 @@ Das Pattern „Newsletter" ist ein Zitrone-Band mit Überschrift links und dem F
 
 ## Zeichen
 
-`assets/img/` enthält die Bildmarke aus dem Marken-PDF („Logo und Aufbau"): `logo-violett.png` und `logo-gelb.png` als Lockup mit dem Abstand der Vorlage, `zeichen-gelb.png` und `zeichen-orange.png` als freigestellte Marke (1200 px breit).
+`assets/img/zeichen.svg` ist die Bildmarke aus dem Marken-PDF („Logo und Aufbau") als Vektor: zwei Pfade, „M" und „W", ohne Schriftzug, ohne Beschnitt, 2,7 KB. Die PNGs aus 1.1.3 (`zeichen-gelb.png`, `zeichen-orange.png`) bleiben als Rückfall im Theme, der Hero nimmt sie nicht mehr.
 
-Die Dateien in der Mediathek müssen dieselben sein. Die alten Uploads sind 356 px breit, enger beschnitten und enthalten rechts ein Stück des „M" aus dem Schriftzug; im Hero werden sie dadurch hochskaliert.
+Im Hero hängt die Marke am Shortcode `[mittendrin_zeichen variante="gelb"]` in `functions.php`. Er gibt ein `<figure class="md-hero-mark">` mit dem SVG als Markup aus — deshalb kann CSS es malen, und es ist in jeder Größe scharf. `variante` färbt über die Marken-Variablen (`gelb`, `orange`, `tinte`), `klasse="md-card-mark"` macht daraus die kleine Marke in einer Karte. Die Marke ist Schmuck: das SVG trägt `aria-hidden`, die Aussage steht in der Überschrift.
 
-Deshalb hängt die Marke im Hero nicht mehr an einem Bild aus der Mediathek, sondern am Shortcode `[mittendrin_zeichen variante="gelb"]` (in `functions.php`). Er gibt das `<figure class="md-hero-mark">` mit der Datei aus dem Theme aus, samt `width`/`height` gegen Layoutsprünge und leerem `alt`, weil die Aussage in der Überschrift steht. Eine Marke in einer Karte nimmt `klasse="md-card-mark"` und `variante="orange"`. Bereits gespeicherte Seiten tauscht die Migration in `functions.php` einmalig gegen den Shortcode (Option `mittendrin_zeichen_migration`).
+Bereits gespeicherte Seiten tragen noch den alten Bild-Block mit dem Upload aus der Mediathek. Den tauscht die Migration in `functions.php` einmalig gegen den Shortcode (Option `mittendrin_zeichen_migration`).
 
-Im Hero steht die Marke ganz im Feld, mit der rechten Kante auf dem Rand, bei rund 570 px Breite. Das bleibt knapp unter der halben Quellbreite (1200 px), deshalb wird sie auch auf 2x-Displays nicht hochskaliert. Wer sie im Shortcode gegen eine andere Datei tauscht, braucht wieder mindestens die doppelte Anzeigebreite.
+Beim Laden wird die Marke gemalt: eine weiche Pinselkante zieht in 1,6 s von links nach rechts darüber (`md-paint` in `assets/css/mittendrin.css`). Der Effekt sitzt in einer Maske, die Pfade bleiben unangetastet. Er hängt an `html.md-motion`, das `motion.js` setzt: ohne JavaScript oder mit „Bewegung reduzieren" steht die Marke sofort da. Ein Bild an derselben Stelle wird genauso gemalt.
+
+Im Hero steht die Marke ganz im Feld, mit der rechten Kante auf dem Rand, bei rund 570 px Breite.
 
 `assets/img/icons/` enthält die vier Zeichen der Vision aus der alten Website (`stadt`, `schoenheit`, `gemeinschaft`, `schritt`, Font Awesome Free, CC BY 4.0). Sie werden nicht als Bild eingefügt: Jede Traum-Spalte trägt im Pattern die Klasse `md-dream-<name>`, die CSS-Maske zeichnet das Zeichen in Orange. Ein bereits eingefügter Vision-Block bringt die Klassen nicht mit; er muss einmal neu aus dem Pattern gesetzt werden, sonst bleiben die Zeichen weg.
 

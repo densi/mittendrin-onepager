@@ -130,11 +130,15 @@ add_shortcode( 'mittendrin_newsletter', function () {
  * [mittendrin_zeichen variante="gelb"]          Marke für den Hero
  * [mittendrin_zeichen variante="orange" klasse="md-card-mark"]  kleine Marke in Karten
  *
- * Die Marke liegt als 1200-px-PNG im Theme (assets/img/zeichen-*.png, Stand
- * 1.1.3, nach dem Marken-PDF). Frühere Uploads waren enger beschnitten und
- * trugen rechts noch einen Rest des „M" aus dem Schriftzug; als Bild aus der
- * Mediathek wanderte dieser Strich in den Hero. Über den Shortcode kommt die
- * Marke immer aus dem Theme, unabhängig davon, was in der Mediathek liegt.
+ * Die Marke liegt als Vektor im Theme (assets/img/zeichen.svg, zwei Pfade
+ * direkt aus dem Marken-PDF, Stand 1.1.3). Sie ist in jeder Größe scharf, und
+ * weil sie als Markup in die Seite kommt, kann CSS sie malen (siehe
+ * .md-hero-mark in assets/css/mittendrin.css). Frühere Uploads waren enger
+ * beschnitten und trugen rechts noch einen Rest des „M" aus dem Schriftzug; als
+ * Bild aus der Mediathek wanderte dieser Strich in den Hero.
+ *
+ * Die Farbe kommt von außen: die Pfade stehen auf currentColor, der Shortcode
+ * setzt sie auf die passende Markenfarbe.
  */
 add_shortcode( 'mittendrin_zeichen', function ( $atts ) {
     $a = shortcode_atts(
@@ -145,25 +149,28 @@ add_shortcode( 'mittendrin_zeichen', function ( $atts ) {
         $atts
     );
 
-    $datei = 'orange' === $a['variante'] ? 'zeichen-orange.png' : 'zeichen-gelb.png';
-    $pfad  = get_stylesheet_directory() . '/assets/img/' . $datei;
-    if ( ! file_exists( $pfad ) ) {
+    static $datei = null;
+    if ( null === $datei ) {
+        $pfad  = get_stylesheet_directory() . '/assets/img/zeichen.svg';
+        $datei = file_exists( $pfad ) ? (string) file_get_contents( $pfad ) : '';
+    }
+    if ( '' === $datei ) {
         return '';
     }
 
-    $groesse = @getimagesize( $pfad );
-    $breite  = $groesse ? (int) $groesse[0] : 1200;
-    $hoehe   = $groesse ? (int) $groesse[1] : 774;
-    $klasse  = trim( 'wp-block-image size-full ' . $a['klasse'] );
-
-    // alt bleibt leer: Die Marke ist Schmuck, die Aussage steht in der Überschrift.
-    return sprintf(
-        '<figure class="%s"><img src="%s" alt="" width="%d" height="%d" decoding="async" /></figure>',
-        esc_attr( $klasse ),
-        esc_url( get_stylesheet_directory_uri() . '/assets/img/' . $datei ),
-        $breite,
-        $hoehe
+    $farben = array(
+        'gelb'   => 'var(--md-lemon)',
+        'orange' => 'var(--md-orange)',
+        'tinte'  => 'var(--md-ink)',
     );
+    $farbe = isset( $farben[ $a['variante'] ] ) ? $farben[ $a['variante'] ] : 'currentColor';
+
+    $klasse = trim( 'wp-block-image size-full ' . $a['klasse'] );
+    $svg    = preg_replace( '/<svg\s/', '<svg style="color:' . esc_attr( $farbe ) . '" ', $datei, 1 );
+
+    // Das SVG trägt aria-hidden: Die Marke ist Schmuck, die Aussage steht in
+    // der Überschrift.
+    return sprintf( '<figure class="%s">%s</figure>', esc_attr( $klasse ), $svg );
 } );
 
 /**

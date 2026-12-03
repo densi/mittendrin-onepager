@@ -21,7 +21,7 @@
 <!-- wp:column {"verticalAlignment":"center","width":"42%"} --><div class="wp-block-column is-vertically-aligned-center" style="flex-basis:42%">
 <!-- wp:group {"className":"md-card","backgroundColor":"signal","textColor":"contrast","layout":{"type":"constrained"}} -->
 <div class="wp-block-group md-card has-signal-background-color has-contrast-color has-text-color has-background">
-<!-- wp:image {"sizeSlug":"full","className":"md-card-mark"} --><figure class="wp-block-image size-full md-card-mark"><img src="" alt=""/></figure><!-- /wp:image -->
+<!-- wp:shortcode -->[mittendrin_zeichen variante="orange" klasse="md-card-mark"]<!-- /wp:shortcode -->
 <!-- wp:paragraph {"className":"md-card-text"} --><p class="md-card-text"><strong>Du bist willkommen.</strong></p><!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

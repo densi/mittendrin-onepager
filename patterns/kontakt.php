@@ -13,8 +13,8 @@
 <!-- wp:column {"width":"58%"} --><div class="wp-block-column" style="flex-basis:58%">
 <!-- wp:group {"layout":{"type":"constrained"}} -->
 <div class="wp-block-group">
-<!-- wp:heading --><h2 class="wp-block-heading">Komm ins Gespräch</h2><!-- /wp:heading -->
-<!-- wp:paragraph --><p>Du hast Fragen zu uns als Kirche oder zum christlichen Glauben? Schreib uns. Wir melden uns bei dir und treffen uns gern auf einen Kaffee.</p><!-- /wp:paragraph -->
+<!-- wp:heading --><h2 class="wp-block-heading">Kontakt</h2><!-- /wp:heading -->
+<!-- wp:paragraph --><p>Du hast Fragen oder Feedback zu uns als Kirche oder zum christlichen Glauben? Wir würden uns freuen dich kennenzulernen. Schreib uns doch einfach eine Nachricht über das Kontaktformular und wir melden uns bei dir. Wir können uns gerne einmal auf einen Kaffee treffen und dir mehr über unser Kirchenprojekt in Weimar erzählen.</p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p><a href="mailto:joel@mittendrin-weimar.de">joel@mittendrin-weimar.de</a><br><a href="tel:+4915141829791">0151 41 82 97 91</a></p><!-- /wp:paragraph -->
 <!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} --><div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/kontakt/">Zum Kontaktformular</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
 </div>

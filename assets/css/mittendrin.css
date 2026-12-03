@@ -986,7 +986,7 @@ header.wp-block-template-part:has(> .md-header) {
 
 .md-dreams h3 {
 	margin: 0 0 0.6rem;
-	font-size: clamp(1.25rem, 1.1rem + 0.4vw, 1.375rem);
+	font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.5rem);
 	line-height: 1.2;
 	letter-spacing: -0.02em;
 	color: var(--md-lemon);
@@ -995,7 +995,7 @@ header.wp-block-template-part:has(> .md-header) {
 .md-dreams p {
 	margin: 0;
 	max-width: 40ch;
-	font-size: 1rem;
+	font-size: var(--wp--preset--font-size--medium);
 	line-height: 1.6;
 	color: var(--md-paper-soft);
 }

@@ -385,7 +385,10 @@ header.wp-block-template-part:has(> .md-header) {
 	text-decoration-color: var(--md-orange);
 }
 
-@media (min-width: 601px) {
+/* Der Menüpunkt „Spenden" ist der Rückfall für den Knopf. Beide müssen sich
+   bei derselben Breite ablösen: der Knopf erscheint ab 782 px, vorher steht der
+   Menüpunkt. Bei 601 px zu verstecken ließ 601–781 px ohne jeden Spenden-Link. */
+@media (min-width: 782px) {
 	.md-nav .md-nav-spenden {
 		display: none;
 	}
@@ -395,6 +398,32 @@ header.wp-block-template-part:has(> .md-header) {
 	min-height: 2.75rem;
 	padding: 0.5rem 1.1rem;
 	font-size: 0.9375rem;
+}
+
+/* Instagram im Kopf: nur das Zeichen, der Name steht für Screenreader daneben.
+   Es sitzt links vom Spenden-Knopf, damit der Knopf die rechte Kante hält. */
+.md-header-social {
+	margin: 0 !important;
+}
+
+.md-header-social a {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.4rem;
+	margin: -0.4rem;
+	color: inherit;
+	line-height: 0;
+	transition: color 0.2s var(--md-ease);
+}
+
+.md-header-social a:hover,
+.md-header-social a:focus-visible {
+	color: var(--md-orange);
+}
+
+.md-header-social .md-icon {
+	width: 1.35rem;
+	height: 1.35rem;
 }
 
 /* -------------------------------------------------------------------------
@@ -1870,6 +1899,12 @@ html.md-motion .md-hero-mark > img {
 	}
 
 	.md-header .wp-block-buttons {
+		display: none;
+	}
+
+	/* Auf dem Telefon bleibt der Kopf schmal: Logo und Menü-Knopf.
+	   Instagram steht im Fuß jeder Seite. */
+	.md-header .md-header-social {
 		display: none;
 	}
 

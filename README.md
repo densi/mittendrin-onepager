@@ -29,6 +29,8 @@ Wichtig: Die Gestaltung liegt in `assets/css/mittendrin.css`, nicht in Inline-St
 
 Zu erkennen ist das daran, dass eine Änderung an der Datei auf der Seite nicht erscheint. Zurück zur Datei geht es im Site-Editor unter **Design → Vorlagen → Header** (bzw. Footer) über das Menü neben dem Namen und **Zurücksetzen**. Danach gilt wieder die Datei im Theme.
 
+Instagram steht an zwei Stellen: als Zeichen neben dem Spenden-Knopf im Kopf (`.md-header-social`, ohne Text, der Name liegt für Screenreader im `.md-sr`-Span) und mit Namen im Fuß (`.md-footer-social`). Beide nutzen dasselbe Zeichen aus `assets/img/icons/instagram.svg`. Auf schmalen Geräten fehlt das Kopf-Zeichen, weil dort auch der Spenden-Knopf ausgeblendet wird; der Fuß bleibt.
+
 ## Newsletter
 
 Das Pattern „Newsletter" ist ein Zitrone-Band mit Überschrift links und dem Formular rechts. Das Formular selbst kommt aus dem Shortcode `[mittendrin_newsletter]`, damit es nur eine Quelle für Markup und Liste gibt:

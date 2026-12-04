@@ -312,6 +312,8 @@ header.wp-block-template-part:has(> .md-header) {
 
 .md-nav .wp-block-navigation__container {
 	gap: 1.75rem;
+	/* Jeder Punkt steht auf der Mittellinie des Kopfes, auch das Zeichen. */
+	align-items: center;
 }
 
 .md-nav a {
@@ -385,6 +387,27 @@ header.wp-block-template-part:has(> .md-header) {
 	text-decoration-color: var(--md-orange);
 }
 
+/* Das Zeichen steht auch im mobilen Menü, an derselben linken Kante wie der
+   Text und in der Höhe einer Menüzeile. */
+.md-nav .wp-block-navigation__responsive-container.is-menu-open .md-nav-instagram .wp-block-navigation-item__content {
+	display: inline-flex;
+	justify-content: flex-start;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	text-decoration: none;
+}
+
+.md-nav .wp-block-navigation__responsive-container.is-menu-open .md-nav-instagram .wp-block-navigation-item__content:hover,
+.md-nav .wp-block-navigation__responsive-container.is-menu-open .md-nav-instagram .wp-block-navigation-item__content:focus-visible {
+	text-decoration: none;
+}
+
+.md-nav .wp-block-navigation__responsive-container.is-menu-open .md-nav-instagram .wp-block-navigation-item__content::before {
+	width: 1.75rem;
+	height: 1.75rem;
+}
+
 /* Der Menüpunkt „Spenden" ist der Rückfall für den Knopf. Beide müssen sich
    bei derselben Breite ablösen: der Knopf erscheint ab 782 px, vorher steht der
    Menüpunkt. Bei 601 px zu verstecken ließ 601–781 px ohne jeden Spenden-Link. */
@@ -400,30 +423,57 @@ header.wp-block-template-part:has(> .md-header) {
 	font-size: 0.9375rem;
 }
 
-/* Instagram im Kopf: nur das Zeichen, der Name steht für Screenreader daneben.
-   Es sitzt links vom Spenden-Knopf, damit der Knopf die rechte Kante hält. */
-.md-header-social {
-	margin: 0 !important;
+/* Instagram im Kopf: nur das Zeichen, der Name steht für Screenreader im
+   Menüpunkt. Der Punkt sitzt in der Navigation, damit das Zeichen auch im
+   mobilen Menü erscheint; Flexbox zentriert es auf der Zeile des Menüs. */
+.md-nav .md-nav-instagram {
+	display: flex;
+	align-items: center;
 }
 
-.md-header-social a {
+.md-nav .md-nav-instagram .wp-block-navigation-item__content {
 	display: inline-flex;
 	align-items: center;
-	padding: 0.4rem;
-	margin: -0.4rem;
+	justify-content: center;
+	width: 2.375rem;
+	height: 2.375rem;
+	padding: 0;
+	background-image: none;
 	color: inherit;
-	line-height: 0;
 	transition: color 0.2s var(--md-ease);
 }
 
-.md-header-social a:hover,
-.md-header-social a:focus-visible {
+.md-nav .md-nav-instagram .wp-block-navigation-item__content:hover,
+.md-nav .md-nav-instagram .wp-block-navigation-item__content:focus-visible {
 	color: var(--md-orange);
 }
 
-.md-header-social .md-icon {
+.md-nav .md-nav-instagram .wp-block-navigation-item__content::before {
+	content: "";
+	display: block;
 	width: 1.35rem;
 	height: 1.35rem;
+	background-color: currentColor;
+	-webkit-mask-image: url("../img/icons/instagram.svg");
+	mask-image: url("../img/icons/instagram.svg");
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+}
+
+.md-nav .md-nav-instagram .wp-block-navigation-item__label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	border: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
 
 /* -------------------------------------------------------------------------
@@ -1903,10 +1953,7 @@ html.md-motion .md-hero-mark > img {
 	}
 
 	/* Auf dem Telefon bleibt der Kopf schmal: Logo und Menü-Knopf.
-	   Instagram steht im Fuß jeder Seite. */
-	.md-header .md-header-social {
-		display: none;
-	}
+	   Instagram steht im Fuß jeder Seite und im aufgeklappten Menü. */
 
 	.md-hero {
 		min-height: 0;

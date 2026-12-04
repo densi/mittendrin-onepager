@@ -29,7 +29,7 @@ Wichtig: Die Gestaltung liegt in `assets/css/mittendrin.css`, nicht in Inline-St
 
 Zu erkennen ist das daran, dass eine Änderung an der Datei auf der Seite nicht erscheint. Zurück zur Datei geht es im Site-Editor unter **Design → Vorlagen → Header** (bzw. Footer) über das Menü neben dem Namen und **Zurücksetzen**. Danach gilt wieder die Datei im Theme.
 
-Instagram steht an zwei Stellen: als Zeichen neben dem Spenden-Knopf im Kopf (`.md-header-social`, ohne Text, der Name liegt für Screenreader im `.md-sr`-Span) und mit Namen im Fuß (`.md-footer-social`). Beide nutzen dasselbe Zeichen aus `assets/img/icons/instagram.svg`. Auf schmalen Geräten fehlt das Kopf-Zeichen, weil dort auch der Spenden-Knopf ausgeblendet wird; der Fuß bleibt.
+Instagram erscheint an zwei Stellen: als Zeichen im Menü des Kopfes (`.md-nav-instagram`, ohne sichtbaren Text, der Name liegt für Screenreader im Menüpunkt) und mit Namen im Fuß (`.md-footer-social`). Beide nutzen dasselbe Zeichen aus `assets/img/icons/instagram.svg`. Das Zeichen ist ein eigener Menüpunkt statt eines Absatzes neben der Navigation: So erscheint es ohne zweites Markup auch im mobilen Überlagerungsmenü, und die Navigation zentriert es auf derselben Zeile wie die Menütexte. Auf dem Telefon bleibt der Kopf schmal; dort steht das Zeichen im aufgeklappten Menü und im Fuß.
 
 ## Newsletter
 

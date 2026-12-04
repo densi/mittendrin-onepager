@@ -16,7 +16,7 @@ Block-Theme für die Website von Mittendrin Weimar. Child-Theme von Twenty Twent
 Die Seite ist als Plakat gebaut: randlose Farbfelder (Papier, Papier tief, Tinte, Zitrone), harte Kanten, keine Schatten, eine linke Kante für allen Text.
 
 - **Raster.** Jede Sektion ist ein `alignfull`-Block. Die Sektion trägt den Rand, nicht der Inhalt: `.entry-content > .wp-block-group` setzt `padding-inline`, die innere 660-px-Spalte wird über `margin-left: 0` an die Kante gezogen. Text, Bilder, Karten und Kopf sitzen dadurch auf derselben Flucht.
-- **Typo.** Figtree 300–900. Display bis 5.5 rem mit `-0.032em`, Überschriften 2.75 rem, Text 1.0625 rem/1.65. Zeiten und Daten in Tabellenziffern.
+- **Typo.** Figtree 300–900. Display bis 5.5 rem mit `-0.032em`, Überschriften 2.75 rem, Text 1.0625 rem/1.65. Die vier Werte im Vision-Band tragen dieselbe Überschriften-Stufe wie das Band und 18–19 px Fließtext; ihre Selektoren nennen zusätzlich `.wp-block-column`, damit sie ältere Regeln im zusätzlichen CSS der Website überstimmen. Zeiten und Daten in Tabellenziffern.
 - **Sektionen.** Padding aus `--md-section`; das Band (`.md-band`) ist flach, der Hero hoch. Feldwechsel statt Trennlinien, Linien nur in Tabellen und Listen.
 - **Zustände.** Hover-Kontraste sind geprüft (Tinte auf Zitrone 13.9:1, Papier auf Tinte 15:1); Fokusring Orange, Formularfehler in `accent-dark`, `prefers-reduced-motion` schaltet die Hero-Bewegung ab.
 - **Formularfelder.** Eingabefelder rechnen mit `box-sizing: border-box`. Ohne das addiert der Browser Innenabstand und Rahmen auf die 100 % Breite; das Feld steht dann rechts rund 31 px über seinem Satzspiegel und schiebt die Seite auf dem Telefon waagerecht auf.
@@ -29,7 +29,7 @@ Wichtig: Die Gestaltung liegt in `assets/css/mittendrin.css`, nicht in Inline-St
 
 Zu erkennen ist das daran, dass eine Änderung an der Datei auf der Seite nicht erscheint. Zurück zur Datei geht es im Site-Editor unter **Design → Vorlagen → Header** (bzw. Footer) über das Menü neben dem Namen und **Zurücksetzen**. Danach gilt wieder die Datei im Theme.
 
-Instagram erscheint an zwei Stellen: als Zeichen im Menü des Kopfes (`.md-nav-instagram`, ohne sichtbaren Text, der Name liegt für Screenreader im Menüpunkt) und mit Namen im Fuß (`.md-footer-social`). Beide nutzen dasselbe Zeichen aus `assets/img/icons/instagram.svg`. Das Zeichen ist ein eigener Menüpunkt statt eines Absatzes neben der Navigation: So erscheint es ohne zweites Markup auch im mobilen Überlagerungsmenü, und die Navigation zentriert es auf derselben Zeile wie die Menütexte. Auf dem Telefon bleibt der Kopf schmal; dort steht das Zeichen im aufgeklappten Menü und im Fuß.
+Instagram erscheint an drei Stellen: rechts vom Spenden-Knopf (`.md-header-instagram`), als Menüpunkt im aufgeklappten Menü (`.md-nav-instagram`) und mit Namen im Fuß (`.md-footer-social`). Alle nutzen dasselbe Zeichen aus `assets/img/icons/instagram.svg`. Ab 782 px steht das Zeichen rechts vom Knopf; der Menüpunkt im Kopf ist dort ausgeblendet, weil das Zeichen im Menü nicht hinter den Knopf rutschen kann. Unter 782 px gibt es keinen Knopf: Dort steht der Menüpunkt „Spenden“ mit dem Zeichen daneben, auf dem Telefon im aufgeklappten Menü. Knopf und Zeichen bilden die Gruppe `.md-header-cta`, damit sie beim Umbruch zusammenbleiben; der Menüpunkt bleibt für das Überlagerungsmenü im Markup. Für das Zeichen im Kopf ist kein zweites Bild nötig, es kommt aus derselben Maske wie im Fuß.
 
 ## Newsletter
 
